@@ -13,7 +13,7 @@ main{min-width:0;max-width:865px}.meta{gap:10px;font-weight:500;color:var(--gree
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
 <body><header><div class="bar"><button class="brand" onclick="go('practice')" aria-label="Предел, к занятиям"><svg viewBox="0 0 44 44" fill="none" stroke="#226955" stroke-width="3.1" stroke-linecap="round"><path d="M4 33 Q15 34 21 21 T40 10"/><path d="M9 39 34 4" stroke="#bd714c" stroke-width="2.4"/><circle cx="21.45" cy="21.5" r="4.3" fill="#226955" stroke="#fcfcf9" stroke-width="1.7"/></svg>Предел</button><nav id="nav"></nav></div></header>
-<div class="layout"><div class="mobile"><button onclick="menu()" id="toggle" aria-expanded="false"></button><span id="count"></span></div><aside id="side"></aside><main id="main"></main></div>
+<div class="layout"><div class="mobile"><button onclick="menu()" id="toggle" aria-expanded="false"></button><span id="count"></span></div><aside id="side"></aside><div style="min-width:0"><main id="main"></main><a href="./kr.html" class="textlink" style="margin-top:24px">КР по производным · задания и пробники →</a></div></div>
 <script>
 const videos=[
 ['ZWjHTpLT65M','Геометрический смысл производной','Матан','Как секущая превращается в касательную и что показывает её наклон.'],
@@ -95,7 +95,7 @@ function sidebar(){
  $('nav').innerHTML=Object.entries(tabs).map(([k,v])=>'<button title="'+v+'" aria-label="'+v+'" class="'+(page===k?'on':'')+'" onclick="go(\''+k+'\')">'+icon(k)+v+'</button>').join('')
  $('toggle').innerHTML=icon('menu')+'Все темы '+icon('down')
  $('count').textContent=st.done.length+' из '+total
- $('side').innerHTML='<div class="spread"><span class="sidehead">Мой прогресс</span><span class="small">'+st.done.length+' из '+total+'</span></div><div class="track"><div style="width:'+100*st.done.length/total+'%"></div></div><div class="lessons">'+lessons.map(([name],i)=>{let n=st.done.filter(x=>Math.floor(x/4)===i).length;return '<button class="lesson '+(i===idx()&&page==='practice'?'current ':'')+(n===4?'done':'')+'" onclick="chapter('+i+')"><span class="circle">'+(n===4?icon('check'):i+1)+'</span>'+name+'<small>'+n+'/4</small></button>'}).join('')+'</div><div class="review"><button onclick="go(\'errors\')">'+icon('repeat')+'На повторение<span>'+st.errors.length+'</span></button><p>Результаты сохраняются в этом браузере.</p></div>'
+ $('side').innerHTML='<div class="spread"><span class="sidehead">Мой прогресс</span><span class="small">'+st.done.length+' из '+total+'</span></div><div class="track"><div style="width:'+100*st.done.length/total+'%"></div></div><div class="lessons">'+lessons.map(([name],i)=>{let n=st.done.filter(x=>Math.floor(x/4)===i).length;return '<button class="lesson '+(i===idx()&&page==='practice'?'current ':'')+(n===4?'done':'')+'" onclick="chapter('+i+')"><span class="circle">'+(n===4?icon('check'):i+1)+'</span>'+name+'<small>'+n+'/4</small></button>'}).join('')+'</div><div class="review"><a class="textlink" style="display:flex;padding:12px 0 16px" href="./kr.html">Подготовка к КР　↗</a><button onclick="go(\'errors\')">'+icon('repeat')+'На повторение<span>'+st.errors.length+'</span></button><p>Результаты сохраняются в этом браузере.</p></div>'
 }
 function chapter(i){let a=[0,1,2,3].map(x=>4*i+x);start(a.find(x=>!st.done.includes(x))??a[0])}
 function start(i,review=false){reviewing=review;st.pos=i;save();go('practice')}
@@ -168,6 +168,6 @@ function initPlot(type){
  };$('range').oninput=draw;draw()
 }
 window.addEventListener('resize',()=>{if(draw&&$('chart'))draw()})
-go('practice')
-
+let initial=Number(new URLSearchParams(location.search).get('lesson'))
+if(Number.isInteger(initial)&&initial>0&&initial<=8)chapter(initial-1);else go('practice')
 </script></body></html>
