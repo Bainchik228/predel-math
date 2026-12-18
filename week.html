@@ -948,7 +948,7 @@ const pathways=[
 ['Второй билет без опоры','Сравни два варианта. Если дважды застрял в одном месте, повтори этот тип перед следующей темой.',[
 [15,'Поднять вчерашние ошибки','Пройди сложные шаги заново. Если очередь пуста, начни с короткого устного опроса.','review',1],
 [25,'Устный ответ по коникам','Назови определение и касательную для каждой кривой. Нарисуй их по памяти.','cards/conic',1],
-[20,'Пять новых чисел','Смешай разные типы задач. На этот раз задание не подскажет, какую формулу вспоминать.','set/mixedgeo'],
+[20,'Прямые и векторы','На листе запиши уравнение и два определения. Проверь четыре задачи на свежих числах. Отметь, где потерял баллы.','checkpoint'],
 [55,'Пробный билет Б','Чистый лист. Сначала закрой знакомые пункты. Трудную задачу отложи после трёх минут без продвижения.','exam/geo/1',1],
 [20,'Сверить и восстановить','Отметь свои баллы. Разбери один самый дорогой пропуск и реши его на чистом листе.','exam/geo/1',1],
 [30,'Тейлор около ненулевой точки','Посмотри один разбор и разложи функцию около другой точки. Проверяй делитель 2! и сдвиг.','lesson/w3',1],
@@ -1197,7 +1197,7 @@ function lab(renew=false){
  if(j>=5){
   let weak=t.mark.map((ok,k)=>ok?'':d.parts[k][0]).filter(Boolean)
   openView('practice',`<div class="wrap">${back()}${head('Пять действий · самопроверка',pts+' из 20',weak.length?'Ещё раз без помощи — '+weak.join(', ').toLowerCase()+'.':'Все пять пунктов получились самостоятельно. На следующем листе попробуй выбрать порядок сам.')}${pct(pts,20)}
-  <div class="visual">${abcDiagram(d,4)}</div>${d.parts.map(([title,q,h,a,s],i)=>more((t.mark[i]?'✓ ':'Повторить · ')+title,steps(s))).join('')}<div class="actions">${btn('Другой треугольник','lab(true);scrollTo(0,0)')}${link('exam/geo/0','К билету','soft')}</div>${checkTask()}</div>`);return
+  <div class="visual">${abcDiagram(d,4)}</div>${d.parts.map(([title,q,h,a,s],i)=>more((t.mark[i]?'✓ ':'Повторить · ')+title,steps(s))).join('')}<div class="actions">${link('checkpoint','Дальше · прямые и векторы')}${btn('Другой треугольник','lab(true);scrollTo(0,0)','soft')}${link('exam/geo/0','К билету','minor')}</div>${checkTask()}</div>`);return
  }
  let [title,q,h,values,solution]=p
  let input=(i,name)=>`<input type="text" inputmode="text" autocomplete="off" maxlength="16" spellcheck="false" aria-label="${name}" id="field${i}" placeholder="${name}" oninput="keepFields()">`
@@ -1240,6 +1240,124 @@ function showABC(){
 function nextABC(){let t=state.triangle;t.j++;t.fields=[];t.used=false;t.solved=false;save();lab();scrollTo(0,0)}
 
 ;
+const cpNames=['Прямая через точку','Расстояние или угол','Скалярное произведение','Объём и ориентация']
+const cpMax=[4,4,7,7],cpTopics=['g2','g2','g3','g5']
+const cpDot=(a,b)=>a.reduce((s,n,i)=>s+n*b[i],0)
+const cpCross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a]
+const cpSize=v=>cpDot(v,v)
+const cpLen=n=>Number.isInteger(Math.sqrt(n))?String(Math.sqrt(n)):'√'+n
+const cpFraction=(n,r)=>n===0?'0':cpLen(r)==='1'?mathSign(n):mathSign(n)+'/'+cpLen(r)
+const cpClose=(a,b)=>Math.abs(a-b)<1e-7
+function newCheckpoint(prev){
+ const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),bit=()=>rand(0,1)===1
+ const vec=n=>Array.from({length:n},()=>rand(-4,4))
+ const normal=()=>[rand(1,7),rand(1,7)*(bit()?-1:1)]
+ let n=normal(),F=vec(2),c=rand(-8,8),p=vec(2),m=normal(),k=normal(),d=rand(-7,7),h=rand(-8,8)
+ if(cpDot(n,F)===c)c++
+ if(cpDot(m,p)===d)d++
+ while(cpDot(m,k)===0||cpDot(rotate(m),k)===0)k=normal()
+ let a,b,u,v,w
+ do{a=vec(3);b=vec(3)}while(cpSize(cpCross(a,b))===0||cpDot(a,b)===0)
+ do{u=vec(3);v=vec(3);w=vec(3)}while(!cpDot(cpCross(u,v),w))
+ return {n,F,c,p,m,k,d,h,a,b,u,v,w,parallel:prev?!prev.parallel:bit(),distance:prev?!prev.distance:bit(),index:0,results:[],fields:{},fixed:{}}
+}
+function cpParts(t){
+ const {n,F,c,p,m,k,d,h,a,b,u,v,w,parallel,distance}=t
+ const normal=parallel?n:rotate(n),line=normalForm(normal,F)
+ const r=distance?cpSize(m):cpSize(m)*cpSize(k),num=Math.abs(distance?cpDot(m,p)-d:cpDot(m,k))
+ const dot=cpDot(a,b),square=cpSize(a)*cpSize(b),cross=cpCross(u,v),triple=cpDot(cross,w)
+ const product=(a,b)=>a.map((x,i)=>'('+mathSign(x)+')·('+mathSign(b[i])+')').join(' + ')
+ return [
+ {title:cpNames[0],q:'Через точку F'+tuple(F)+' проведи прямую, '+(parallel?'параллельную':'перпендикулярную')+' прямой '+prettyLine([...n,c])+'.',ans:line,
+ steps:['У исходной прямой нормаль '+tuple(n)+'. '+(parallel?'Оставь ту же нормаль.':'Поверни нормаль на 90°. Подойдёт '+tuple(normal)+'.'),'Подставь F вместо x и y. Правая часть равна '+product(normal,F)+' = '+mathSign(cpDot(normal,F))+'.','Подходит '+prettyLine(line)+'. Умножение обеих частей на одно ненулевое число даёт ту же прямую.']},
+ {title:distance?'Расстояние до прямой':'Угол между прямыми',q:distance?'Найди расстояние от P'+tuple(p)+' до прямой '+prettyLine([...m,d])+'.':'Найди меньший угол между прямыми '+prettyLine([...m,d])+' и '+prettyLine([...k,h])+'. Запиши его в виде arccos от дроби.',ans:[num,r],
+ steps:distance?['Нормаль '+tuple(m)+' имеет длину '+cpLen(r)+'.','Подставь P и вычти правую часть. Получится |'+mathSign(cpDot(m,p))+' − ('+mathSign(d)+')| = '+num+'.','Расстояние равно '+cpFraction(num,r)+'.']:['Возьми нормали '+tuple(m)+' и '+tuple(k)+'.','Для меньшего угла нужен модуль скалярного произведения. Здесь |'+mathSign(cpDot(m,k))+'| = '+num+'.','Произведение длин равно √('+cpSize(m)+' · '+cpSize(k)+'). Угол равен arccos('+cpFraction(num,r)+').']},
+ {title:cpNames[2],q:'Сначала на листе дай определение скалярного произведения и его координатную формулу. Найди угол между a = '+tuple(a)+' и b = '+tuple(b)+'. Запиши ответ через arccos.',ans:[dot,square],
+ theory:'Я записал и определение через длины и косинус, и сумму произведений координат до проверки.',
+ steps:['Для ненулевых векторов a · b = |a| |b| cos φ. В ортонормированном базисе это a₁b₁ + a₂b₂ + a₃b₃. С нулевым вектором произведение равно нулю.','По координатам '+product(a,b)+' = '+mathSign(dot)+'.','Квадраты длин равны '+cpSize(a)+' и '+cpSize(b)+'. Угол равен arccos('+cpFraction(dot,square)+'). Он '+(dot<0?'тупой. Не убирай минус.':'острый.') ]},
+ {title:cpNames[3],q:'Работай в правом ортонормированном базисе. Запиши определение смешанного произведения. Для u = '+tuple(u)+', v = '+tuple(v)+', w = '+tuple(w)+' найди [u,v,w], объём параллелепипеда и ориентацию тройки.',ans:[triple,Math.abs(triple),Math.sign(triple)],
+ theory:'Я записал определение смешанного произведения до проверки.',
+ steps:['Смешанное произведение [u,v,w] = (u × v) · w — ориентированный объём параллелепипеда.','u × v = '+tuple(cross)+'. Проверка — он перпендикулярен u и v.','[u,v,w] = '+product(cross,w)+' = '+mathSign(triple)+'.','Модуль даёт объём '+Math.abs(triple)+'. Знак показывает, что тройка '+(triple>0?'правая.':'левая.')]}
+ ]
+}
+function cpGrade(t,j,a){
+ const expected=cpParts(t)[j].ans
+ if(j===0){
+  let good=propEqual(a,expected)
+  const msg=!a[0]&&!a[1]?'Нормаль не может быть нулевой.':!cpClose(cpDot(a.slice(0,2),t.F),a[2])?'Уравнение не проходит через F. Подставь точку ещё раз.':'Точка подходит. Проверь, какую нормаль нужно взять.'
+  return {pts:good?4:0,feedback:good?'Уравнение подходит.':msg}
+ }
+ if(j===1||j===2){
+  let x=a[0]/Math.sqrt(a[1]),y=expected[0]/Math.sqrt(expected[1]),good=cpClose(x,y),pts=good?(j===1?4:3):0
+  let msg=cpClose(-x,y)?(j===2?'Угол между векторами может быть тупым. Сохрани знак произведения.':'Здесь нужен модуль числителя.'):j===1&&t.distance?'Проверь знак свободного члена и длину нормали.':'Проверь произведение длин. Под корнем должны стоять оба квадрата длин.'
+  return {pts,feedback:good?'Вычисление верно.':msg}
+ }
+ const [mix,vol,side]=a.map((x,i)=>cpClose(x,expected[i]))
+ const todo=[!mix?'порядок векторов при вычислении определителя':'',!vol?'модуль для объёма':'',!side?'знак для ориентации':''].filter(Boolean)
+ return {pts:(vol?2:0)+(side?2:0),mix,feedback:todo.length?'Проверь '+todo.join(', ')+'.':'Все три ответа верны.'}
+}
+const cpScore=(v,j)=>v?v.pts+(v.theory?(j===2?4:j===3&&v.mix?3:0):0):0
+const cpTotal=t=>t.results.reduce((n,r,j)=>n+cpScore(r,j),0)
+const cpWeak=()=>state.cp?.index===4?cpMax.map((m,i)=>[i,m-cpScore(state.cp.results[i],i)]).filter(([i,n])=>n&&!state.cp.fixed[i]).sort((a,b)=>b[1]-a[1]):[]
+function cpInput(i,label,ph=''){
+ return '<input id="cp'+i+'" type="text" autocomplete="off" spellcheck="false" maxlength="16" aria-label="'+label+'" placeholder="'+(ph||label)+'">'
+}
+function cpFields(t,j){
+ if(j===0)return '<p class="small">Напиши коэффициенты в записи ax + by = c.</p><div class="tri-fields">'+cpInput(0,'a')+'<b>x +</b>'+cpInput(1,'b')+'<b>y =</b>'+cpInput(2,'c')+'</div>'
+ if(j===1||j===2){
+  let angle=j===2||!t.distance
+  return '<p class="small">Введи числитель и число под корнем. Для 3/5 подойдут 3 и 25. Можно ввести 3/5 и 1.</p><div class="tri-fields"><b>'+(angle?'arccos (':'d =')+'</b>'+cpInput(0,'Числитель','p')+'<b>/ √</b>'+cpInput(1,'Число под корнем','q')+(angle?'<b>)</b>':'')+'</div>'
+ }
+ return '<div class="tri-fields"><b>[u,v,w] =</b>'+cpInput(0,'Смешанное произведение','число')+'<b>V =</b>'+cpInput(1,'Объём','число')+'</div><label class="row"><span>Тройка</span><select id="cp2"><option value="">Выбери</option><option value="1">Правая</option><option value="-1">Левая</option></select></label>'
+}
+function cpStore(){
+ const t=state.cp,tags=el('cpForm').querySelectorAll('input,select')
+ t.fields=Array.from(tags,x=>x.value);save()
+}
+function cpSubmit(skip=false){
+ let t=state.cp,j=t.index;if(t.results[j])return
+ cpStore()
+ let values=t.fields.map(parseVal)
+ if(!skip&&(!values.every(Number.isFinite)||((j===1||j===2)&&values[1]<=0))){
+  el('cpNotice').textContent=(j===1||j===2)?'Заполни оба поля. Число под корнем должно быть положительным.':'Заполни все поля. Для дроби подойдёт запись 3/5.';return
+ }
+ t.results[j]=skip?{pts:0,skip:true,feedback:'Сверь ход решения, затем повтори на новых числах.'}:cpGrade(t,j,values)
+ save();checkpoint();el('cpFeedback').scrollIntoView({block:'nearest'})
+}
+function cpTheory(v){let t=state.cp;t.results[t.index].theory=v;save();cpPaintTotals()}
+function cpPaintTotals(){
+ let t=state.cp,j=t.index
+ el('cpScore').textContent='За этот шаг · '+cpScore(t.results[j],j)+' из '+cpMax[j]
+ el('cpTotal').textContent=cpTotal(t)+' из 22'
+}
+function cpNext(){let t=state.cp;if(!t.results[t.index])return;t.index++;t.fields=[];save();checkpoint();scrollTo(0,0)}
+function checkpoint(renew=false){
+ if(!state.cp||renew){state.cp=newCheckpoint(state.cp);save()}
+ let t=state.cp,j=t.index,ps=cpParts(t),p=ps[j],result=t.results[j]
+ if(j>=4){cpFinish(t,ps);return}
+ let title='<div class="spread"><div class="eyebrow">Задача '+(j+1)+' из 4 · ангем</div><small id="cpTotal">'+cpTotal(t)+' из 22</small></div>'+pct(j+(result?1:0),4)
+ let fields='<form id="cpForm" style="margin-top:20px" oninput="cpStore()" onchange="cpStore()" onsubmit="cpSubmit();return false">'+cpFields(t,j)+'<div class="actions"><button type="submit" class="primary">Проверить</button>'+btn('Пропустить и разобрать','cpSubmit(true)','minor')+'</div><p role="status" id="cpNotice" class="small"></p></form>'
+ let extra=''
+ if(result){
+  let check=p.theory&&!result.skip&&(j===2||result.mix)?'<label class="checkline" style="margin-top:12px"><input id="cpCheck" type="checkbox" '+(result.theory?'checked':'')+' onchange="cpTheory(this.checked)"><span>'+p.theory+' <b style="display:inline">+'+(j===2?4:3)+'</b></span></label>':''
+  extra='<div class="feedback" id="cpFeedback" aria-live="polite"><b id="cpScore"></b>'+result.feedback+'</div>'+steps(p.steps)+check+'<div class="actions">'+btn(j===3?'Подвести итог':'Дальше','cpNext()')+link('video/'+cpTopics[j],'Посмотреть разбор','minor')+'</div>'
+ }
+ openView('practice','<div class="narrow">'+back('Задачи по ангему','practice/geo')+title+'<h1>'+p.title+'</h1><p class="lead">'+p.q+'</p>'+fields+extra+(!result?'<p class="footline small">Сначала реши на бумаге. Засчитывается первая попытка. Определения сверишь сам. Шкала взята из старого образца.</p>':'')+checkTask()+'</div>')
+ el('cpForm').querySelectorAll('input,select').forEach((input,i)=>{input.value=t.fields[i]||'';input.disabled=!!result})
+ if(result){el('cpForm').querySelector('.actions').hidden=true;if(result.skip)el('cpForm').hidden=true;cpPaintTotals()}
+}
+function cpFinish(t,parts){
+ const pts=cpTotal(t),weak=cpWeak(),tri=state.triangle,done=tri?.j===5,triPts=done?tri.mark.filter(Boolean).length*4:0
+ const combined=done?'<section class="panel"><div class="eyebrow">Вместе с последним треугольником</div><h2>'+ (pts+triPts)+' из 42</h2><p>Треугольник дал '+triPts+' из 20. Здесь ещё '+pts+' из 22. Коника в эти 42 балла не входит. Это две тренировки по старой шкале.</p></section>':'<div class="note">Отдельно реши треугольник из пяти пунктов. За него в старом образце давали ещё 20 баллов.</div>'
+ let fix=weak[0]?.[0],next=fix!==undefined?link('video/'+cpTopics[fix],'Разобрать · '+parts[fix].title):link(done?'exam/geo/0':'triangle',done?'К полному билету':'Решить треугольник')
+ let rows=parts.map((p,i)=>more(p.title+' · '+cpScore(t.results[i],i)+' из '+cpMax[i],'<p>'+p.q+'</p>'+steps(p.steps))).join('')
+ openView('practice','<div class="wrap">'+back('Задачи по ангему','practice/geo')+head('Прямые и векторы',pts+' из 22',weak.length?'Начни с задания «'+parts[fix].title+'». В решении ниже найди первую строчку, которая отличается от твоей.':'Попробуй решить те же типы задач на новом листе, уже без названий методов.')+pct(pts,22)+combined+rows+'<div class="actions">'+next+btn('Новые числа','checkpoint(true);scrollTo(0,0)','soft')+(done||fix===undefined?'':link('triangle','К треугольнику','minor'))+'</div>'+checkTask()+'</div>')
+}
+function cpClear(i){state.cp.fixed[i]=true;save();review()}
+function cpReviews(){
+ return cpWeak().map(([i,n])=>'<div class="test"><b>'+cpParts(state.cp)[i].title+'</b><p class="small">Прямые и векторы · недобрано '+n+' из '+cpMax[i]+'</p><div class="actions">'+link('checkpoint','К разбору','chip')+link('video/'+cpTopics[i],'Видео','chip')+btn('Исправил на листе','cpClear('+i+')','minor')+'</div></div>')
+}
+;
 'use strict'
 const el=id=>document.getElementById(id)
 const root=el('content'),courses={geo,wed,board},allLessons=Object.values(courses).flatMap(c=>c.lessons)
@@ -1278,7 +1396,7 @@ function checkDate(d){if(!/^\d{8}$/.test(d))return 0;let ds=d.slice(0,4)+'-'+d.s
 const dateStr=(d,opts)=>new Date((state.start+d)*86400000).toLocaleDateString('ru-RU',{timeZone:'UTC',...opts})
 const questionCount=l=>l.questions.filter((q,j)=>state.q[l.id+'_'+j]).length
 const oldRead=()=>{try{return JSON.parse(localStorage.getItem('predel.kr.1'))||{}}catch{return {}}}
-const countErrors=()=>Object.keys(state.qAgain).length+Object.keys(state.need).length+Object.values(state.memory).filter(x=>x===-1).length+(oldRead().repeat||[]).length+examGaps().length
+const countErrors=()=>Object.keys(state.qAgain).length+Object.keys(state.need).length+Object.values(state.memory).filter(x=>x===-1).length+(oldRead().repeat||[]).length+examGaps().length+cpWeak().length
 function nav(section){
  el('nav').innerHTML=[['plan','План','plan'],['library','Темы','lessons'],['practice','Задачи','pen'],['videos','Видео','film'],['review','Повтор','repeat']].map(([key,title,ico])=>`<a href="#${key}" class="${key===section?'on':''}" ${key===section?'aria-current="page"':''}>${icon(ico)}${title}${key==='review'&&countErrors()?' <span class="nav-count">'+countErrors()+'</span>':''}</a>`).join('')
 }
@@ -1329,7 +1447,7 @@ function practice(c){
  let examRows=numNames.map((n,i)=>{let a=c==='old'?oldRead().tests?.[i]:state.tests[c+'_'+i],status=a?(a.done||a.ended?'Сверить решение':'Продолжить'):(c==='geo'?'55':c==='board'?'12':'45')+' мин';return item(c==='old'?'old/exam'+i:'exam/'+c+'/'+i,(c==='geo'?'Билет ':c==='board'?'У доски · ':'Вариант ')+n,status,label(n,!!(a?.done||a?.ended)))})
  let drills=Object.keys(drillNames).filter(k=>{let id=lessonsForDrill[k];return (id==='bridge'||id.includes('/'))?c==='old':courseOf(id)===c})
  let setsBy={geo:['start','geo','mixedgeo'],wed:['wed','late'],old:['old'],board:[]}
- let extra={geo:[['triangle','Треугольник целиком'],['paper/ticket','Разобрать образец зачёта'],['paper/compare','Проверка ориентации'],['paper/mini','Треугольник и прямые'],['cards/final','Ответ без конспекта']],wed:[['paper/steps','Назови первый шаг'],['paper/hard','Усложнённые задачи']],old:[['paper/old','Быстрый опрос'],['paper/higher','Второй круг · шесть задач посложнее'],['old/review','Ошибки по производным']],board:[['paper/nextboard','№ 31.11–31.13 · доказательства'],['paper/algebra','Задачи § 31 с разбором'],['lesson/b4','После № 31.10']]}
+ let extra={geo:[['triangle','Треугольник целиком'],['checkpoint','Прямые и векторы · 4 задачи с проверкой'],['paper/ticket','Разобрать образец зачёта'],['paper/compare','Проверка ориентации'],['paper/mini','Треугольник и прямые'],['cards/final','Ответ без конспекта']],wed:[['paper/steps','Назови первый шаг'],['paper/hard','Усложнённые задачи']],old:[['paper/old','Быстрый опрос'],['paper/higher','Второй круг · шесть задач посложнее'],['old/review','Ошибки по производным']],board:[['paper/nextboard','№ 31.11–31.13 · доказательства'],['paper/algebra','Задачи § 31 с разбором'],['lesson/b4','После № 31.10']]}
  openView('practice',`<div class="wrap">${head('На бумаге и в браузере','Практика')}${tabs(c,'practice')}<h2>${titles[c]}</h2><p class="lead">${info[c]}</p>${list(examRows)}<section><h2>Короткие серии</h2>${list([...setsBy[c].map(k=>item('set/'+k,setTitles[k],sets[k].length+' заданий с вводом ответа')),...extra[c].map(r=>item(...r))])}</section><section><h2>Свои числа</h2><p class="lead">Выбери тип. Для каждого повтора появятся новые данные.</p><div class="actions">${drills.map(k=>link('drill/'+k,drillNames[k],'chip')).join('')}</div></section><div class="footline">${link('./workbook.pdf','Тетрадь с решениями · PDF','soft')}</div></div>`)
 }
 ;
@@ -1611,7 +1729,7 @@ function review(){
   return `<a class="item" href="#library/${c}"><span class="body"><b>${titles[c]}</b>${pct(done,total)}<small>${done} из ${total} шагов</small></span></a>`})
  let nextCards=letters?item('cards/miss','Устные ответы',letters+' на повторение'):''
  openView('review',`<div class="grid"><div>${head('Работа над ошибками',n?'Повторить · '+n:'С чего продолжить',n?'Возьми два пункта. Сначала восстанови первый шаг, затем реши без конспекта.':'Отмеченных ошибок пока нет. Попробуй короткую серию на новых числах.')}
- ${n?first+'<section>'+[...nums,...questions,nextCards,old.length?item('old/review','Техника дифференцирования',old.length+' шагов на повторение'):'',...papers].join('')+'</section>':list([item('set/geo','Ангем','Площадь, высота, расстояние и скалярное произведение'),item('set/wed','Применение производных','Пять типов вперемешку'),item('set/old','Техника производных','Цепочка и неявное дифференцирование'),item('cards/core','Три определения','Вслух без конспекта')])}
+ ${n?first+'<section>'+[...nums,...questions,nextCards,old.length?item('old/review','Техника дифференцирования',old.length+' шагов на повторение'):'',...papers,...cpReviews()].join('')+'</section>':list([item('set/geo','Ангем','Площадь, высота, расстояние и скалярное произведение'),item('set/wed','Применение производных','Пять типов вперемешку'),item('set/old','Техника производных','Цепочка и неявное дифференцирование'),item('cards/core','Три определения','Вслух без конспекта')])}
  <section><h2>Проверка завтра</h2><p>Перед первой задачей запиши по памяти одну формулу из вчерашней темы. Затем сравни с решением. Если знак или множитель потерялся, реши ещё один пример.</p></section>${checkTask()||'<div class="actions">'+link('plan','К плану','soft')+'</div>'}</div>
  <aside class="side"><h2>Что пройдено</h2>${list(stats)}<p class="small">Счётчик показывает шаги уроков. Итоги пробников хранятся отдельно в каждом варианте.</p><div class="actions">${link('help','Как работает повтор','minor')}</div></aside></div>`)
 }
@@ -1632,6 +1750,7 @@ function route(){
  let c=Object.hasOwn(titles,a)?a:Object.hasOwn(titles,state.selected)?state.selected:'geo'
  if(p==='start'&&checkDate(a)){state.start=checkDate(a);state.day=today();save();history.replaceState(null,'','#plan/'+state.day);p='plan';a=String(state.day)}
  if(p==='triangle')lab()
+ else if(p==='checkpoint')checkpoint()
  else if(p==='practice')practice(c)
  else if(p==='library')library(c)
  else if(p==='videos')videos(c)
