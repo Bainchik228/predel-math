@@ -157,6 +157,7 @@ sup,sub{line-height:0}
 @media(max-width:580px){.bar{display:block;padding:12px 0 0}.bar .brand{width:max-content;margin:auto}.brand svg{width:30px;height:30px}nav{justify-content:space-between;gap:6px;margin-top:5px}nav a{font-size:14px;min-height:38px}nav a.on{box-shadow:0 2px var(--green)}.hero h2{font-size:27px}.hero p{font-size:15px}.days{gap:5px}.days a{font-size:12px;border-radius:10px;min-height:53px}.days a b{font-size:17px}.toggle button{padding:7px 11px}.soft,.primary,.minor{font-size:15px}.primary,.soft{padding:11px 15px}.item .num{height:28px;width:28px}.task .tick{height:26px;width:26px}.item b,.task b{font-size:15px}.note{font-size:14px}.visual .chip{font-size:13px;padding:7px 10px}.panel,.hero{padding:18px}.question{margin:12px 0}.clip{padding:12px}.actions{gap:9px}.feedback,.hint{padding:15px}.row{gap:9px}.test h3{font-size:18px}.test{padding:17px 0}.test .rubric{padding:9px}.inputrow{display:flex;gap:8px;align-items:center}.inputrow input{flex:1}.inputrow button{flex-shrink:0}.inputrow .soft{padding:8px 12px}.footline{margin-top:21px}.bar,main,.footer{width:calc(100% - 30px)}}
 @media(max-width:365px){h1{font-size:32px}.days{gap:4px}.days a{font-size:11px}.days a b{font-size:16px}nav a{font-size:13px}.hero{padding:15px}.hero h2{font-size:25px}.task,.item{gap:9px}.task .duration{font-size:12px}.primary,.soft{padding:10px 12px}.readout{gap:6px;font-size:13px}.visual{padding:11px}.visual .chip{padding:7px}.question{font-size:17px}main{padding-top:17px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.tri-fields{display:flex;align-items:center;gap:7px;margin:9px 0 16px}.tri-fields input[type=text]{min-width:0;flex:1;padding:10px 6px;text-align:center;width:0}.tri-fields b{white-space:nowrap;font-family:'Cambria Math',Georgia,serif;font-weight:400;font-size:19px}
 </style></head>
 <body><header><div class="bar"><a class="brand" href="#plan" aria-label="Предел, план занятий"><svg viewBox="0 0 44 44" fill="none" stroke="#226955" stroke-width="3.1" stroke-linecap="round"><path d="M4 33 Q15 34 21 21 T40 10"/><path d="M9 39 34 4" stroke="#bd714c" stroke-width="2.4"/><circle cx="21.45" cy="21.5" r="4.3" fill="#226955" stroke="#fcfcf9" stroke-width="1.7"/></svg>Предел</a><nav id="nav" aria-label="Разделы"></nav></div></header>
 <main><div id="storage"></div><div id="content"></div></main>
@@ -419,10 +420,10 @@ const board = {
       title: 'Остальные корни',
       minutes: 12,
       goal: 'Потренировать следующие задачи §31: симметрические выражения оставшихся корней и производящую формулу для σ.',
-      rule: 'Если исключить корень xᵢ, то σₖ без xᵢ равно σₖ−xᵢσₖ₋₁+xᵢ²σₖ₋₂−…+(-1)ᵏxᵢᵏ. Любое симметрическое выражение остальных корней можно свести к этим суммам.',
+      rule: 'Если исключить корень xᵢ, то σₖ без xᵢ равно σₖ−xᵢσₖ₋₁+xᵢ²σₖ₋₂−…+(-1)ᵏxᵢᵏ. Любой симметрический многочлен от остальных корней можно свести к этим суммам.',
       example: 'Для трёх корней x₁,x₂,x₃: x₂+x₃=σ₁−x₁, а x₂x₃=σ₂−x₁σ₁+x₁².',
-      steps: ['31.11: симметричное выражение корней x₂,…,xₙ перепиши через их элементарные суммы.', '31.12: найди каждую такую сумму, вычтя из общей σₖ слагаемые, содержащие x₁.', '31.13: при раскрытии (1+x₁t)…(1+xₙt) коэффициент при tᵏ — это σₖ.', 'Это точные темы следующих задач книги для тренировки, не установленное ДЗ.'],
-      pitfall: 'В σₖ без xᵢ последний знак чередуется; для σ₂ получается плюс xᵢ².',
+      steps: ['31.11: симметричное выражение корней x₂,…,xₙ перепиши через их элементарные суммы.', '31.12: найди каждую такую сумму, вычтя из общей σₖ слагаемые, содержащие x₁.', '31.13: при раскрытии (1+x₁t)…(1+xₙt) коэффициент при tᵏ — это σₖ.', 'Проверь формулу, подставив t = 0. Остаётся свободный член 1, то есть σ₀ = 1.'],
+      pitfall: 'Для σ₂ после исключения корня получается плюс xᵢ². Восстанови полную сумму пар и проверь знак.',
       questions: [
         { q: 'Для корней x₁,…,xₙ многочлена какое утверждение формулирует задачу 31.11?', options: ['Любой симметрический многочлен от x₂,…,xₙ можно выразить многочленом от x₁', 'Каждый корень xᵢ является многочленом от остальных корней без коэффициентов', 'Сумма корней равна нулю'], answer: 0, hint: 'Остальные корни меняются местами, поэтому берём симметрическое выражение.', why: 'Условие задачи 31.11: x₁,…,xₙ — корни заданного многочлена; любой симметрический многочлен от x₂,…,xₙ представляется многочленом от x₁. Устно: «После подстановки Виета суммы оставшихся корней выражаются через x₁ и коэффициенты исходного многочлена». ' },
         { q: 'Для трёх корней x₁,x₂,x₃ выразите x₂x₃ через σ₁, σ₂ и x₁.', options: ['σ₂−x₁σ₁+x₁²', 'σ₂+x₁σ₁−x₁²', 'σ₁−x₁'], answer: 0, hint: 'В σ₂ отдели пары, где участвует x₁.', why: 'σ₂=x₁x₂+x₁x₃+x₂x₃=x₁(σ₁−x₁)+x₂x₃. Поэтому x₂x₃=σ₂−x₁σ₁+x₁². Устно: «Вычел из σ₂ две пары с x₁, осталась пара x₂x₃». ' },
@@ -933,7 +934,7 @@ const pathways=[
 [10,'Что осталось в голове','Закрой записи и вслух восстанови три формулы. Неполные ответы попадут в повторение.','cards/core']
 ],20],
 ['Собрать первый билет','В первом пробнике важнее заметить, где теряешь баллы. Отдельно запиши первую ошибочную строчку.',[
-[15,'Вспомнить без конспекта','Площадь, высота, расстояние и скалярное произведение. На первый пример дай себе три минуты.','set/geo',1],
+[15,'Треугольник без конспекта','Пять действий на одном чертеже. Это пример с новыми координатами. Проверь каждую прямую подстановкой.','triangle',1],
 [30,'Эллипс, гипербола, парабола','На одном листе нарисуй все три кривые. Отметь фокусы и директрисы. Объясни определения без формул.','lesson/g4',1],
 [25,'Объём и ориентация','Научись делать две проверки скалярным произведением. Различай знак и модуль.','lesson/g5',1],
 [20,'Производная с нуля','Если основу помнишь, сразу переходи к трём вопросам. Разбери только ошибки.','old/unit0'],
@@ -992,7 +993,6 @@ const pathways=[
 ],10]
 ]
 const dayNotes=['Если формулы забылись, начни с рисунка. Хватит трёх точек на листе.','После двух коротких блоков отдохни 10 минут. Перед пробником сделай длинный перерыв.','Не пытайся учить все определения подряд. Вытяни карточку и ответь вслух.','Если осталось мало времени, приоритет у треугольника, прямых и определений.','Два варианта лучше разделить хотя бы одним коротким занятием и перерывом.','Перед сменой темы пройдись и отдохни. Вечером остановись после разбора ошибок.','Не начинай новый длинный вариант в последнюю минуту.']
-
 ;
 const cards=[
 ['Свободный вектор','Когда два направленных отрезка задают один вектор?','Когда совпадают их длина и направление. Нулевые отрезки задают нулевой вектор. Складывать можно по правилу треугольника, умножение на отрицательное число меняет направление.','Сформулируй закон (a + b)u = au + bu и объясни его на рисунке.'],
@@ -1071,6 +1071,138 @@ const resources={mini:['Пять пунктов на одном листе',[
 ['31.9 о','Вырази сумму xᵢ²xⱼ² по i < j через элементарные симметрические многочлены.','Раскрой σ₂². Пары с одним общим индексом дают 2(σ₁σ₃ − 4σ₄). Непересекающиеся пары дают 6σ₄. Вычти обе группы. Получится σ₂² − 2σ₁σ₃ + 2σ₄.'],
 ['31.9 п','Просуммируй все различные одночлены вида x₁³x₂x₃ и вырази сумму через σ.','В p₂σ₃ квадрат попадает внутрь тройки либо остаётся снаружи. Внешние слагаемые типа (2, 1, 1, 1) составляют σ₁σ₄ − 5σ₅. Ответ (σ₁² − 2σ₂)σ₃ − σ₁σ₄ + 5σ₅. Если переменных меньше пяти, σ₅ равно нулю.']
 ]]}
+;
+resources.compare=['Почему меняется ориентация',[
+['Первая тройка','В правом ортонормированном базисе u = (1, 3, 2), v = (2, 1, −1), w = (5, 1, 2). Определи u × v, смешанное произведение, объём и ориентацию.','u × v = (−5, 5, −5). Произведение с w равно −25 + 5 − 10 = −30. Объём равен 30, тройка левая. Площадь параллелограмма на u и v равна 5√3.'],
+['Другие координаты','Теперь u = (1, 1, 2), v = (2, 1, 0), w = (0, 1, 2). Реши в том же порядке и не переноси знак с прошлого примера.','u × v = (1 · 0 − 2 · 1, 2 · 2 − 1 · 0, 1 · 1 − 1 · 2) = (−2, 4, −1). Скалярно умножаем на w и получаем 0 + 4 − 2 = 2. Объём равен 2, тройка правая. Площадь параллелограмма равна √21.'],
+['Проверь себя','Что изменится, если во втором примере переставить u и v?','Векторное произведение и смешанное произведение поменяют знак. Получатся (2, −4, 1) и −2. Тройка станет левой. Объём и площадь сохранятся.']
+]]
+resources.ticket=['Шесть пунктов образца',[
+['Кривая второго порядка','Выбери эллипс, гиперболу или параболу. Назови определение, нарисуй пример, отметь фокусы и директрисы. Укажи их свойство и запиши касательную.','Возьмём эллипс x²/25 + y²/9 = 1. Сумма расстояний до двух фокусов 10, c = 4, F = (±4, 0), e = 4/5. Директрисы x = ±25/4. Отношение расстояний от точки эллипса до фокуса и соответствующей директрисы равно 4/5. В точке (x₀, y₀) касательная xx₀/25 + yy₀/9 = 1. Для гиперболы и параболы открой урок о трёх кривых.'],
+['Треугольник по координатам','A(−5, 3), B(5, −2), C(0, 3). На одном листе найди площадь, высоту из A и её направление, прямую BC, длину высоты и медиану из A.','Основание AC равно 5. Высота из B равна 5, поэтому S = 25/2. У точек B и C сумма координат 3, значит BC лежит на x + y = 3. Направление высоты (1, 1). Высота из A имеет уравнение y = x + 8. Расстояние от A до BC равно 5/√2. Середина N(5/2, 1/2), медиана x + 3y = 4.'],
+['Параллельная и перпендикулярная','Через F(11, 3) проведи обе прямые относительно 5x − 9y + 13 = 0.','Для параллельной используй нормаль (5, −9), подстановка даёт 5x − 9y = 28. Для перпендикулярной возьми (9, 5), результат 9x + 5y = 114.'],
+['Угол между векторами','Дай определение скалярного произведения и вычисли угол для (3, −4, −5) и (−2, 5, −4).','Для ненулевых векторов u · v = |u||v| cos φ. В ортонормированном базисе сумма произведений координат равна −6 − 20 + 20 = −6. Длины √50 и √45. Угол равен arccos(−6/√2250), он тупой.'],
+['Угол или расстояние','Найди меньший угол между 17x − 2y + 3 = 0 и 2x + 3y − 12 = 0. Затем найди расстояние от (−2, 3) до второй прямой.','Для угла возьми нормали (17, −2) и (2, 3). Их произведение равно 34 − 6 = 28. Получается φ = arccos(28/√3809). Для расстояния |−4 + 9 − 12|/√13 = 7/√13.'],
+resources.compare[1][0]
+]]
+resources.hard[1].push(['Канал в виде трапеции','У симметричного открытого канала глубина h и площадь поперечного сечения S фиксированы. При каком наклоне стенок к горизонтали смоченный периметр минимален? Считай, что S > h²/√3.','Пусть b — ширина дна, φ — угол стенки с дном. С каждой стороны добавляется h cot φ. Площадь S = h(b + h cot φ), длина боковой стороны h/sin φ. Смоченный периметр P = S/h − h cot φ + 2h/sin φ. Производная по φ равна h(1 − 2cos φ)/sin² φ. При φ = 60° знак меняется с минуса на плюс. Дно b = S/h − h/√3 положительно по условию. Ответ 60° к горизонтали, или 30° к вертикали.'])
+resources.hard[1].push(['График с логарифмом','Построй график f(x) = ln x / √x. Найди максимум и перегиб.','При x > 0 производная f′ = (2 − ln x)/(2x√x). Функция растёт до x = e², затем убывает. Максимум 2/e. Вторая производная (3 ln x − 8)/(4x²√x) меняет знак при x = e^(8/3). Ордината там 8/(3e^(4/3)). При x → 0⁺ функция уходит к −∞, а при x → +∞ стремится к нулю. Асимптоты x = 0 и y = 0. Нуль функции x = 1.'])
+resources.hard[1].push(['Переменная степень на графике','Как исследовать y = xˣ на x > 0?','Перепиши y = e^(x ln x). Тогда y′ = y(1 + ln x), поэтому минимум при x = 1/e, значение e^(−1/e). При x → 0⁺ получается предел 1. Вторая производная y″ = y((1 + ln x)² + 1/x) положительна, перегибов нет.'])
+
+;
+function intGCD(a,b){a=Math.abs(a);b=Math.abs(b);while(b){let c=a%b;a=b;b=c}return a||1}
+const mathSign=n=>String(n).replaceAll('-','−').replace('.',',')
+const tuple=p=>'('+p.map(mathSign).join('; ')+')'
+const sub2=(p,q)=>[p[0]-q[0],p[1]-q[1]]
+const dot2=(p,q)=>p[0]*q[0]+p[1]*q[1]
+const rotate=p=>[-p[1],p[0]]
+function normalForm(n,P){
+ let mn=n.map(v=>Math.round(2*v)),g=intGCD(mn[0],mn[1])*((mn[0]||mn[1])<0?-1:1)
+ mn=mn.map(x=>x/g)
+ return [...mn,dot2(mn,P)]
+}
+function prettyLine([a,b,c]){
+ let x=a?(a===1?'':a===-1?'−':mathSign(a))+'x':''
+ let y=b?((b<0?' − ':a?' + ':'')+(Math.abs(b)===1?'':Math.abs(b))+'y'):''
+ return x+y+' = '+mathSign(c)
+}
+function generateABC(){
+ let rnd=(min,max)=>min+Math.floor(Math.random()*(max-min+1)), pick=arr=>arr[rnd(0,arr.length-1)]
+ let x=pick([3,4])*pick([-1,1]),y=(Math.abs(x)===3?4:3)*pick([-1,1]),m=pick([1,2])
+ let B=[rnd(-2,2)-Math.trunc(m*x/2),rnd(-2,2)-Math.trunc(m*y/2)],C=[B[0]+m*x,B[1]+m*y],A
+ do{A=[rnd(-6,6),rnd(-6,6)]}
+ while(Math.abs(dot2(sub2(A,B),[-y,x]))<6||dot2(sub2(A,B),[x,y])===0||dot2(sub2(A,C),[x,y])===0||dot2(sub2(A,B),[x,y])*2===25*m)
+ return {A,B,C,j:0,mark:[],used:false,solved:false}
+}
+function triangleData(T){
+ const {A,B,C}=T,d=sub2(C,B),n=rotate(d),bc=normalForm(n,B),am=normalForm(d,A),N=B.map((v,i)=>(v+C[i])/2),an=normalForm(rotate(sub2(N,A)),A)
+ const s=dot2(sub2(A,B),n),area=Math.abs(s)/2,len=Math.hypot(...d),height=Math.abs(s)/len
+ const lambda=dot2(sub2(A,B),d)/(len*len),M=B.map((v,i)=>v+lambda*d[i])
+ const normal=bc.slice(0,2),primitive=am.slice(0,2),num=Math.abs(dot2(normal,A)-bc[2])
+ const ab=sub2(B,A),ac=sub2(C,A),vAN=sub2(N,A)
+ return {A,B,C,M,N,parts:[
+ ['Площадь','Вычисли площадь треугольника ABC.','Выпиши AB и AC. Возьми модуль определителя и раздели на два.',[area],['AB = '+tuple(ab)+', AC = '+tuple(ac)+'.','Удвоенная площадь равна |('+mathSign(ab[0])+') · ('+mathSign(ac[1])+') − ('+mathSign(ab[1])+') · ('+mathSign(ac[0])+')| = '+Math.abs(s)+'.','S = '+Math.abs(s)+'/2 = '+mathSign(area)+'.']],
+ ['Сторона BC','Составь уравнение прямой через B и C.','Из C вычти B. Поверни полученный вектор на 90° и подставь точку B.',bc,['BC = '+tuple(d)+'. Вектор '+tuple(normal)+' перпендикулярен BC, он задаёт коэффициенты слева.','Подстановка B даёт справа '+mathSign(bc[2])+'. Проверь точку C.','BC лежит на прямой '+prettyLine(bc)+'.']],
+ ['Высота из A','Запиши уравнение высоты AM и любой её ненулевой направляющий вектор.','Высота идёт вдоль нормали к BC. Для уравнения AM возьми в качестве нормали вектор вдоль BC.',[...am,...normal],['Для высоты подойдёт направление '+tuple(normal)+'. Оно перпендикулярно BC.','Нормаль самой высоты можно взять равной '+tuple(primitive)+'. Подставь A.','AM лежит на прямой '+prettyLine(am)+'.']],
+ ['Длина высоты','Найди расстояние от A до прямой BC. Можно ввести дробь.','Раздели удвоенную площадь на длину BC. Или подставь A в общее уравнение BC и раздели модуль на длину нормали.',[height],['Длина BC = √('+d[0]**2+' + '+d[1]**2+') = '+len+'.','Из площади |AM| = 2S/|BC| = '+Math.abs(s)+'/'+len+' = '+mathSign(height)+'.','Независимая проверка по прямой '+prettyLine(bc)+' даёт '+num+'/5.']],
+ ['Медиана из A','Запиши уравнение прямой AN, где N — середина BC.','Усредни координаты B и C. Вычти A из N и поверни направление на 90°.',an,['Середина N = '+tuple(N)+'. Направление AN = '+tuple(vAN)+'.','Подойдёт нормаль '+tuple(an.slice(0,2))+'. Подставь A и затем N.','AN лежит на прямой '+prettyLine(an)+'.']]
+ ]}
+}
+function abcDiagram(D,j){
+ let {A,B,C,M,N}=D,pts=[A,B,C,M,N],xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1])
+ let scale=Math.min(294/(Math.max(...xs)-Math.min(...xs)),184/(Math.max(...ys)-Math.min(...ys)))
+ const X=x=>190+scale*(x-(Math.max(...xs)+Math.min(...xs))/2),Y=y=>120-scale*(y-(Math.max(...ys)+Math.min(...ys))/2)
+ let q=p=>X(p[0])+','+Y(p[1]),green='#256955',orange='#af5232'
+ let z='',line=(a,b,color,width,dash='')=>`<path d="M${q(a)} L${q(b)}" stroke="${color}" fill="none" stroke-width="${width}" stroke-dasharray="${dash}"/>`
+ for(let x=Math.ceil(Math.min(...xs))-1;x<Math.max(...xs)+2;x++)z+=`<path d="M${X(x)} 8V232" stroke="${x?'#dce7dc':'#c6d6c9'}"/>`
+ for(let y=Math.ceil(Math.min(...ys))-1;y<Math.max(...ys)+2;y++)z+=`<path d="M8 ${Y(y)}H372" stroke="${y?'#dce7dc':'#c6d6c9'}"/>`
+ z+=`<path d="M${q(A)}L${q(B)}L${q(C)}Z" stroke="${green}" stroke-width="2.3" fill="#cfe2d4" fill-opacity="0.72"/>`
+ if(j===1)z+=line(B,C,orange,3.8)
+ if(j>=2)z+=line(B,M,green,1.3,'4 4')+line(A,M,j>=4?'#759789':orange,2.4,j>=4?'4 4':'')
+ if(j>=4)z+=line(A,N,orange,2.8)
+ let placed=[],names=['A','B','C','M','N']
+ for(let [i,p] of pts.entries()){
+  if(i===3&&j<2||i===4&&j<4)continue
+  let x=X(p[0]),y=Y(p[1]),color=i<=2?green:orange
+  let off=[[x<190?-12:12,y<110?-12:17],[0,-14],[0,20],[15,5],[-15,5],[15,-14],[-15,17]].find(([u,v])=>placed.every(([a,b])=>Math.hypot(x+u-a,y+v-b)>17)&&pts.every(vv=>Math.hypot(x+u-X(vv[0]),y+v-Y(vv[1]))>10))||[15,-14]
+  placed.push([x+off[0],y+off[1]])
+  z+=`<circle cx="${x}" cy="${y}" r="4" fill="${color}" stroke="#f8faf5" stroke-width="1.5"/><text x="${x+off[0]}" y="${y+off[1]}" fill="${color}" stroke="#edf4ed" stroke-width="4" paint-order="stroke" font-size="15" font-weight="600" text-anchor="middle">${names[i]}</text>`
+ }
+ return `<svg viewBox="0 0 380 240" role="img" aria-label="Треугольник по условию задачи">${z}</svg>`
+}
+function parseVal(raw){
+ let s=raw.trim().replace(/[\s]/g,'').replaceAll('−','-').replaceAll(',','.')
+ if(!/^[+-]?\d{1,6}(?:\.\d{1,6})?(?:\/[+-]?\d{1,6}(?:\.\d{1,6})?)?$/.test(s))return NaN
+ const [a,b=1]=s.split('/').map(Number);return b?a/b:NaN
+}
+function propEqual(v,w){let k=w.findIndex(n=>n!==0);if(k<0||!v[k])return false;return w.every((x,j)=>Math.abs(v[j]/v[k]-x/w[k])<1e-8)}
+function lab(renew=false){
+ if(!state.triangle||renew){state.triangle=generateABC();save()}
+ let t=state.triangle,d=triangleData(t),j=t.j,p=d.parts[j],pts=t.mark.filter(Boolean).length*4
+ if(j>=5){
+  let weak=t.mark.map((ok,k)=>ok?'':d.parts[k][0]).filter(Boolean)
+  openView('practice',`<div class="wrap">${back()}${head('Пять действий · самопроверка',pts+' из 20',weak.length?'Ещё раз без помощи — '+weak.join(', ').toLowerCase()+'.':'Все пять пунктов получились самостоятельно. На следующем листе попробуй выбрать порядок сам.')}${pct(pts,20)}
+  <div class="visual">${abcDiagram(d,4)}</div>${d.parts.map(([title,q,h,a,s],i)=>more((t.mark[i]?'✓ ':'Повторить · ')+title,steps(s))).join('')}<div class="actions">${btn('Другой треугольник','lab(true);scrollTo(0,0)')}${link('exam/geo/0','К билету','soft')}</div>${checkTask()}</div>`);return
+ }
+ let [title,q,h,values,solution]=p
+ let input=(i,name)=>`<input type="text" inputmode="text" autocomplete="off" maxlength="16" spellcheck="false" aria-label="${name}" id="field${i}" placeholder="${name}" oninput="keepFields()">`
+ let fields=values.length===1?`<div class="tri-fields">${input(0,'Ответ')}</div>`:`<p class="small">Коэффициенты в записи ax + by = c</p><div class="tri-fields">${input(0,'a')}<b>x +</b>${input(1,'b')}<b>y =</b>${input(2,'c')}</div>${j===2?'<p class="small">Направление высоты (p, q)</p><div class="tri-fields">'+input(3,'p')+input(4,'q')+'</div>':''}`
+ openView('practice',`<div class="grid"><div>${back('Все задачи','practice/geo')}${head('Ангем · один чертёж','Треугольник целиком')}
+ <div class="formula" style="font-size:21px">A${tuple(d.A)}　B${tuple(d.B)}　C${tuple(d.C)}</div>
+ <div class="visual">${abcDiagram(d,j)}</div>
+ <div class="small">Допустимы десятичные и обычные дроби. В уравнениях можно умножить все коэффициенты на одно и то же ненулевое число.</div>
+ ${d.parts.slice(0,j).map(([name,q,h,a,s],i)=>more((t.mark[i]?'✓ ':'С помощью · ')+name,steps(s))).join('')}</div>
+ <aside class="side"><div class="spread"><b>Шаг ${j+1} из 5</b><small>Без подсказки · ${pts}/20</small></div>${pct(j,5)}
+ <h2>${title}</h2><p>${q}</p>
+ <form id="triForm" onsubmit="checkABC();return false" style="margin-top:15px">${fields}<div class="actions"><button type="submit" class="primary">Проверить</button>${btn('Подсказка','triHint()','minor')}</div></form>
+ <div class="hint" id="triHint"></div><div id="triResult" aria-live="polite"></div><div class="actions" id="giveUp">${btn('Открыть решение','revealABC(false)','minor')}</div>
+ <div class="footline">${link('lesson/g1','К примеру с рисунком','minor')}</div>${checkTask()}</aside></div>`)
+ for(let i=0;i<values.length;i++)el('field'+i).value=t.fields?.[i]||''
+ if(t.solved)showABC();else if(t.used)el('triHint').textContent=h
+}
+function keepFields(){let t=state.triangle;t.fields=Array.from(el('triForm').querySelectorAll('input')).map(x=>x.value);save()}
+function triHint(){let t=state.triangle;t.used=true;save();el('triHint').textContent=triangleData(t).parts[t.j][2]}
+function checkABC(){
+ let t=state.triangle,d=triangleData(t),p=d.parts[t.j],v=p[3],a=v.map((_,i)=>parseVal(el('field'+i).value))
+ if(!a.every(Number.isFinite)){el('triResult').innerHTML='<div class="note">Заполни каждое поле числом. Подойдёт запись −3, 0,5 или 2/5.</div>';return}
+ let msg=''
+ if(a.length===1&&Math.abs(a[0]-v[0])>1e-7)msg=t.j===0&&Math.abs(a[0]-2*v[0])<1e-7?'Получилась площадь параллелограмма.':'Проверь арифметику и модуль.'
+ if(a.length>=3&&!propEqual(a.slice(0,3),v.slice(0,3))){
+  let P=t.j===1?d.B:d.A
+  msg=!a[0]&&!a[1]?'Оба коэффициента при x и y не могут быть нулём.':Math.abs(a[0]*P[0]+a[1]*P[1]-a[2])>1e-7?'Пока прямая не проходит через '+(t.j===1?'B.':'A.'):'Одна точка подошла. Проверь направление прямой.'
+ }
+ if(!msg&&a.length===5&&!propEqual(a.slice(3),v.slice(3)))msg='С уравнением всё верно. Осталось проверить направление высоты. Его скалярное произведение с BC должно быть нулём.'
+ if(msg){t.used=true;save();el('triResult').innerHTML='<div class="feedback wrong">'+msg+'</div>';return}
+ revealABC(true)
+}
+function revealABC(solved){const t=state.triangle;if(t.solved)return;t.solved=true;t.mark[t.j]=solved&&!t.used;t.submitted=solved;save();showABC()}
+function showABC(){
+ let t=state.triangle,d=triangleData(t)
+ el('triForm').hidden=true;el('giveUp').hidden=true;el('triHint').textContent=''
+ el('triResult').innerHTML=`<div class="feedback"><b>${t.mark[t.j]?'Верно · +4':t.submitted?'Верно после подсказки':'Решение'} </b>${steps(d.parts[t.j][4])}</div><div class="actions">${btn(t.j===4?'Результат':'Следующий шаг','nextABC()')}</div>`
+ el('triResult').scrollIntoView({block:'nearest'})
+}
+function nextABC(){let t=state.triangle;t.j++;t.fields=[];t.used=false;t.solved=false;save();lab();scrollTo(0,0)}
 
 ;
 'use strict'
@@ -1141,7 +1273,7 @@ function plan(d){
  <div class="spread" style="margin-top:19px"><small>${duration(total)} занятий${!basic?' + '+duration(rest)+' отдыха':''}</small><small>${done} из ${visible.length}</small></div>${pct(done,visible.length)}
  ${hero}<section><div class="spread"><h2>План занятия</h2>${link(d<4?'set/quick':'set/late','Есть 15 минут','chip')}</div>${list(rows)}<p class="small">Отмечай кружком только то, что сделал на листе или смог объяснить вслух.</p></section><div class="note">${dayNotes[d]}</div>
  <div class="spread">${d>0?link('plan/'+(d-1),icon('back')+'Назад','minor'):'<span></span>'}${d<6?link('plan/'+(d+1),'Следующий день'+icon('next'),'minor'):link('review','К ошибкам'+icon('next'),'minor')}</div></div>
- <aside class="side"><figure>${diagramHtml}<figcaption>${tip}</figcaption></figure><section><h2>Под рукой</h2>${list([item('library/'+which,'Все темы','Уроки и формулы'),item('practice','Пробники и задачи','Начать с чистого листа'),item('cards/core','Три вопроса вслух','Ангем · 5 минут'),item('./workbook.pdf','Тетрадь для печати','PDF · решения в конце')])}</section>
+ <aside class="side"><figure>${diagramHtml}<figcaption>${tip}</figcaption></figure><section><h2>Под рукой</h2>${list([d<4?item('triangle','Треугольник целиком','Пять действий · проверка уравнений'):item('library/'+which,'Все темы','Уроки и формулы'),item('practice','Пробники и задачи','Начать с чистого листа'),item('cards/core','Три вопроса вслух','Ангем · 5 минут'),item('./workbook.pdf','Тетрадь для печати','PDF · решения в конце')])}</section>
  <section><h2>Как себя проверить</h2><p>Закрой разбор. Воспроизведи первый шаг вслух и реши новый пример. Если пришлось подсмотреть, вернись к нему завтра.</p><div class="actions">${link('review',countErrors()?'Повторить · '+countErrors():'К повторению','soft')}</div></section></aside></div>`)
 }
 function chooseCourse(c){state.selected=c;save()}
@@ -1153,7 +1285,7 @@ function lessonRows(c){
 const intro={geo:'Начни с треугольника, прямых и векторов. Для устной части научись называть определения и рисовать кривые.',wed:'Пять применений производной. Если пока трудно взять производную скобки, начни с разминки.',old:'Шесть типов задач и короткая разминка. У каждого шага есть свой пример и разбор.',board:'Сначала выбери одну задачу и прорешай на листе. Затем объясни каждый переход так, чтобы тебя понял сосед по парте.'}
 function library(c){
  chooseCourse(c)
- let tools={geo:[['cards/all','Устные карточки','17 пунктов программы'],['paper/mini','Новый треугольник и прямые','Три задачи на бумаге']],wed:[['bridge','Быстрая разминка','Степень, произведение, цепочка'],['paper/steps','Пять первых шагов','Вспомнить за 15 минут'],['paper/hard','Задачи посложнее','Предел, конус и Тейлор']],old:[['bridge','Короткий разбор','От пределов к производной'],['paper/old','Шесть способов начать','Устная проверка'],['./?lesson=1','Базовый курс','Интерактивная производная']],board:[['paper/algebra','№ 31.9 и, о, п','Решения по шагам'],['https://halgebra.math.msu.su/taskbook/Kostrikin-2009.pdf#page=84','Кострикин · ` 31','Задачник на сайте МГУ, с. 84–85']]}
+ let tools={geo:[['triangle','Треугольник целиком','Проверка уравнений и направления высоты'],['paper/ticket','Зачётный образец','Шесть задач с разборами'],['paper/compare','Две разные тройки векторов','Где меняется знак'],['cards/all','Устные карточки','17 пунктов программы'],['paper/mini','Новый треугольник и прямые','Три задачи на бумаге']],wed:[['bridge','Быстрая разминка','Степень, произведение, цепочка'],['paper/steps','Пять первых шагов','Вспомнить за 15 минут'],['paper/hard','Задачи посложнее','Предел, конус и Тейлор']],old:[['bridge','Короткий разбор','От пределов к производной'],['paper/old','Шесть способов начать','Устная проверка'],['./?lesson=1','Базовый курс','Интерактивная производная']],board:[['paper/algebra','№ 31.9 и, о, п','Решения по шагам'],['https://halgebra.math.msu.su/taskbook/Kostrikin-2009.pdf#page=84','Кострикин · ` 31','Задачник на сайте МГУ, с. 84–85']]}
  openView('library',`<div class="wrap">${head('Уроки и формулы','Темы')}${tabs(c,'library')}<h2>${titles[c]}</h2><p class="lead">${intro[c]}</p>${list(lessonRows(c))}<section><h2>Дополнительно</h2>${list(tools[c].map(r=>item(...r)))}</section>${link('practice/'+c,'К заданиям'+icon('next'))}</div>`)
 }
 function practice(c){
@@ -1162,10 +1294,9 @@ function practice(c){
  let examRows=numNames.map((n,i)=>{let a=c==='old'?oldRead().tests?.[i]:state.tests[c+'_'+i],status=a?(a.done||a.ended?'Сверить решение':'Продолжить'):(c==='geo'?'55':c==='board'?'12':'45')+' мин';return item(c==='old'?'old/exam'+i:'exam/'+c+'/'+i,(c==='geo'?'Билет ':c==='board'?'У доски · ':'Вариант ')+n,status,label(n,!!(a?.done||a?.ended)))})
  let drills=Object.keys(drillNames).filter(k=>{let id=lessonsForDrill[k];return (id==='bridge'||id.includes('/'))?c==='old':courseOf(id)===c})
  let setsBy={geo:['start','geo','mixedgeo'],wed:['wed','late'],old:['old'],board:[]}
- let extra={geo:[['paper/mini','Треугольник и прямые'],['cards/final','Ответ без конспекта']],wed:[['paper/steps','Назови первый шаг'],['paper/hard','Усложнённые задачи']],old:[['paper/old','Быстрый опрос'],['old/review','Ошибки по производным']],board:[['paper/algebra','Задачи ` 31 с разбором'],['lesson/b4','После № 31.10']]}
+ let extra={geo:[['triangle','Треугольник целиком'],['paper/ticket','Разобрать образец зачёта'],['paper/compare','Проверка ориентации'],['paper/mini','Треугольник и прямые'],['cards/final','Ответ без конспекта']],wed:[['paper/steps','Назови первый шаг'],['paper/hard','Усложнённые задачи']],old:[['paper/old','Быстрый опрос'],['old/review','Ошибки по производным']],board:[['paper/algebra','Задачи ` 31 с разбором'],['lesson/b4','После № 31.10']]}
  openView('practice',`<div class="wrap">${head('На бумаге и в браузере','Практика')}${tabs(c,'practice')}<h2>${titles[c]}</h2><p class="lead">${info[c]}</p>${list(examRows)}<section><h2>Короткие серии</h2>${list([...setsBy[c].map(k=>item('set/'+k,setTitles[k],sets[k].length+' заданий с вводом ответа')),...extra[c].map(r=>item(...r))])}</section><section><h2>Свои числа</h2><p class="lead">Выбери тип. Для каждого повтора появятся новые данные.</p><div class="actions">${drills.map(k=>link('drill/'+k,drillNames[k],'chip')).join('')}</div></section><div class="footline">${link('./workbook.pdf','Тетрадь с решениями · PDF','soft')}</div></div>`)
 }
-
 ;
 function ytRows(id){
  return (yt[id]||[]).map(([v,s,n,t])=>`<a class="item" href="https://www.youtube.com/watch?v=${v}&amp;t=${s}s" target="_blank" rel="noopener noreferrer"><span class="play">${icon('play')}</span><span class="body"><b>${n}</b><small>YouTube · ${t}</small></span><span class="next">${icon('out')}</span></a>`).join('')
@@ -1220,8 +1351,8 @@ function startLesson(id,index=null){
  <div class="explain">${more('Правило и первый шаг','<p>'+fmt(l.rule)+'</p>',!movies[id])}
  ${more('Пример с полным решением','<p>'+fmt(l.example)+'</p>'+steps(l.steps)+'<div class="note">'+fmt(l.pitfall)+'</div>')}
  </div><div class="actions">${btn('Проверить себя'+icon('next'),"el('exercise').scrollIntoView({block:'start'})",'soft')}</div></div>
- <aside class="side"><section id="exercise"></section><section>${other.length?'<h2>Новые числа</h2><div class="row">'+other.map(k=>link('drill/'+k,drillNames[k],'chip')).join('')+'</div>':''}${movies[id]?videoLinks(id):''}${c==='board'?'<div class="note">Репетиция у доски. Произнеси первую фразу, покажи преобразование, затем проверь число. Попробуй уложиться в 90 секунд.</div>':''}</section>${checkTask()}</aside></div>`)
- drawStep(id,id==='g1'?1:0);showQuestion()
+ <aside class="side"><section id="exercise"></section><section>${id==='g1'?link('triangle','Решить весь треугольник','primary'):id==='g5'?link('paper/compare','Сравнить две тройки','soft'):''}${other.length?'<h2 style="margin-top:19px">Новые числа</h2><div class="row">'+other.map(k=>link('drill/'+k,drillNames[k],'chip')).join('')+'</div>':''}${movies[id]?videoLinks(id):''}${c==='board'?'<div class="note">Репетиция у доски. Произнеси первую фразу, покажи преобразование, затем проверь число. Попробуй уложиться в 90 секунд.</div>':''}</section>${checkTask()}</aside></div>`)
+ drawStep(id,0);showQuestion()
 }
 function showQuestion(){
  let {id,j}=lessonRun,l=byId(id),q=l.questions[j],n=l.questions.length
@@ -1285,12 +1416,11 @@ function pair(id){
  let units=id==='oldpair'?[1,5]:[3,4]
  openView('library',`<div class="wrap">${back()}${head('Две темы','По одному примеру','Сделай по одному заданию в каждой теме. После первого вернись сюда кнопкой браузера.')}${list(units.map((i,j)=>item('old/unit'+i,oldNames[i],'Три шага',label(j+1,false))))}${units.map(i=>clip('u'+i)).join('')}${checkTask()}</div>`)
 }
-
 ;
 function newSeed(k){let s=(state.seeds[k]||Math.floor(Math.random()*1e6)+1)+1;state.seeds[k]=s;return s}
 function startDrill(k,series=false,again=false){
  let list=series?sets[k]:[k],runKey=(series?'s_':'d_')+k
- if(!state.runs[runKey]||again){state.runs[runKey]={j:0,n:0,help:false,solved:false,seeds:list.map(newSeed)}}
+ if(!state.runs[runKey]||again||(!series&&state.runs[runKey].solved)){state.runs[runKey]={j:0,n:0,help:false,solved:false,seeds:list.map(newSeed)}}
  let r=state.runs[runKey]
  drillRun={k,series,list,r,runKey};save();drawDrill()
 }
@@ -1429,8 +1559,6 @@ function paintExam(c,i){
  nav('practice')
 }
 function clearGap(c,i,j){state.tests[c+'_'+i].fixed[j]=1;save();review()}
-
-
 ;
 function review(){
  let questions=Object.keys(state.qAgain).map(k=>{let [id,j]=k.split('_'),l=byId(id);return l?item('lesson/'+id+'/'+j,l.title,'Вопрос '+(+j+1)+' · '+l.questions[j].q):''})
@@ -1464,7 +1592,8 @@ function route(){
  here=p
  let c=Object.hasOwn(titles,a)?a:Object.hasOwn(titles,state.selected)?state.selected:'geo'
  if(p==='start'&&checkDate(a)){state.start=checkDate(a);state.day=today();save();history.replaceState(null,'','#plan/'+state.day);p='plan';a=String(state.day)}
- if(p==='practice')practice(c)
+ if(p==='triangle')lab()
+ else if(p==='practice')practice(c)
  else if(p==='library')library(c)
  else if(p==='videos')videos(c)
  else if(p==='video'&&Object.hasOwn(movies,a))video(a)
@@ -1487,6 +1616,4 @@ window.addEventListener('pageshow',e=>{if(e.persisted){loadState();route()}})
 window.addEventListener('storage',e=>{if(e.key===key)loadState()})
 route()
 
-
 </script></body></html>
-
