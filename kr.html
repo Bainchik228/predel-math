@@ -97,7 +97,7 @@ function shell(){
 function study(i,j){
  state.unit=i;mode='study';step=j??[0,1,2].find(x=>!state.correct.includes(3*i+x))??0;save();shell();window.scrollTo(0,0)
  let [n,title,v,video,desc,t,expr,qs,solution]=units[i]
- let short='<a href="./week.html#video/u'+(i===6?0:i)+'" class="textlink" style="padding:8px 0 15px">▷ Короткий видеоразбор с озвучкой</a>'
+ let short='<a href="./week.html#video/u'+i+'" class="textlink" style="padding:8px 0 15px">▷ Короткий видеоразбор с озвучкой</a>'
  root.innerHTML='<div class="meta">Техника дифференцирования　·　'+(n?'Задача № '+n:'Разминка')+'</div><h1>'+title+'</h1>'+short+'<a class="video" target="_blank" rel="noopener noreferrer" href="'+link(v,t)+'"><span class="play">'+icon('play')+'</span><div><h3>'+video+'</h3><p>'+desc+'</p></div>'+icon('link')+'</a>'+(n===3?'<a class="textlink" target="_blank" rel="noopener noreferrer" href="'+link(v,247)+'">Ко второй производной · 4:07 '+icon('link')+'</a>':'')+'<div class="example"><div class="formula">'+expr+'</div></div><div id="exercise"></div><details id="full"><summary>Полное решение</summary>'+solution.split('|').map(s=>'<p>'+s+'</p>').join('')+'</details><div class="foot">'+(i?button(icon('prev')+'Назад','study('+(i-1)+')',''): '<a href="./?lesson=1">База по производным '+icon('link')+'</a>')+button((i===6?'К пробнику':'Следующая тема')+icon('next'),i===6?'exam(0)':'study('+(i+1)+')','')+'</div>'
  $('full').ontoggle=()=>{if($('full')?.open){for(let j=0;j<3;j++){let id=state.unit*3+j;if(!state.correct.includes(id)&&!state.repeat.includes(id))state.repeat.push(id)}save();shell()}}
  showStep()
