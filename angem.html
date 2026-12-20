@@ -1,10 +1,9 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#faf9f4"><title>Ангем в дороге</title>
 <style>
 *{box-sizing:border-box}body{max-width:570px;margin:auto;padding:20px 17px 44px;background:#faf9f4;color:#203e34;font:17px/1.45 system-ui}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font:24px Georgia;margin-bottom:20px}a,small,summary{font:14px system-ui;color:#32604f}button,select{cursor:pointer;font:inherit;color:inherit;background:#fffefa;padding:13px;border:1px solid #cedbd1;border-radius:14px;width:100%;margin:5px 0;text-align:left;min-height:48px}select{font-size:16px}button:active{transform:translateY(1px)}.yes,.ok{background:#20634f;color:white;border-color:#20634f}.no{background:#f9e3d6;border-color:#be7651}button:disabled{opacity:1}h1{font:normal clamp(23px,5vw,29px)/1.22 Georgia;margin:13px 0}article,figure{padding:15px;background:#e8f0e7;border-radius:17px;margin:12px 0}figure{text-align:center;padding:8px}svg{width:100%;display:block;max-height:184px}.bar{height:5px;background:#dce7dc;border-radius:4px;margin:12px 0 17px}.bar i{display:block;background:#37745d;height:100%}details{margin-top:22px;border-top:1px solid #d6ddd4;padding-top:14px}summary{cursor:pointer}p{margin:8px 0}video{width:100%;max-height:60vh}button,article,h1{overflow-wrap:anywhere}#next{text-align:center}a{padding:8px 0}nav{flex-wrap:wrap}
-</style>
+.re{background:transparent;border:none;width:auto;color:#286450;font-size:15px;padding:4px;min-height:36px}article{padding:12px;font-weight:550}figure{margin:8px 0}header{margin-bottom:8px}body{padding-top:14px}.bar{margin-bottom:6px}</style>
 <header>Ангем <a href="./week.html#practice/geo">Полные билеты ↗</a></header>
 <select aria-label="Выбери тему" id="mode" onchange="pick(this.value)"></select><main id="box"></main>
-<details><summary>Посмотреть короткий разбор</summary><select id="movie" aria-label="Видео" onchange="playClip()"></select><div id="player"></div></details>
 <script>
 const Q=(q,options,answer,hint,why)=>({q,options,answer,hint,why});
 const geo={lessons:[
@@ -163,9 +162,78 @@ if(quiz){let order=a.options.map((_,i)=>i);order.push(...order.splice(0,(k+1)%or
 if(seen)body+='<article>'+(a.answer===s.show?'Верно. ':'Проверь этот шаг. ')+a.why+'</article><button class="yes" id="next" onclick="next('+String(a.answer===s.show)+')">Дальше →</button>'}
 else body+=seen?'<article>'+a[2]+(s.n===7?'<p>'+a[3]+'</p>':'')+'</article><div class="row" id="next"><button onclick="next(false)">Повторить</button><button class="yes" onclick="next(true)">Вспомнил</button></div>':'<button class="yes" onclick="reveal()">Сверить ответ</button><small>Сначала ответь про себя.</small>'
 $('box').innerHTML=body}
-const clips=['triangle','line','vectors','conics','volume']
-$('movie').innerHTML='<option value="">Выбрать ролик</option>'+clips.map((c,i)=>'<option value="'+c+'">'+names[i+1]+'</option>').join('')
-function playClip(){let c=$('movie').value;$('player').innerHTML=c?'<video playsinline controls autoplay src="./'+c+'.mp4"></video>':''}
-if(s)draw();else pick(0)
-</script></html>
+const lessons=[
+['Треугольник',1,[
+['Площадь по клеткам','У A и C одинаковая координата y. Основание AC горизонтально, его длина 5. От B до этой прямой тоже 5 клеток.','S = ½ · 5 · 5 = 12,5'],
+['Как найти сторону BC','Сложи координаты каждой точки. У B выходит 5 − 2 = 3, у C выходит 0 + 3 = 3. Через две точки проходит ровно одна прямая.','BC → x + y = 3'],
+['Высота из A','Коэффициенты при x и y дают нормаль (1, 1). Высота идёт вдоль неё. Шаг вправо, шаг вверх. Чтобы встретить высоту, продли BC за точку C.','y − 3 = x + 5　→　y = x + 8'],
+['Длина высоты','Перенеси 3 влево. Подставь A в x + y − 3, возьми модуль и раздели на длину нормали.','AM = |−5 + 3 − 3| / √2 = 5/√2'],
+['Медиана из A','Усредни координаты B и C. Получишь N(2,5; 0,5). Соедини A с N. Проверь обе точки в уравнении ниже.','AN → x + 3y = 4']]],
+['Прямые',2,[
+['Как увидеть нормаль','У прямой 3x + 4y = 12 коэффициенты (3, 4) задают стрелку поперёк прямой. Вдоль неё идёт (4, −3). Их произведение 12 − 12 = 0.','Нормаль (3, 4)　·　Длина 5'],
+['Параллельная через F','Сохрани коэффициенты слева. Подставь F(2, 4), чтобы найти новое число справа.','3x + 4y = 3 · 2 + 4 · 4 = 22'],
+['Перпендикуляр через F','Поменяй коэффициенты местами и смени один знак. Для новой нормали (4, −3) снова подставь точку F.','4x − 3y = 8 − 12 = −4'],
+['Расстояние от F','Кратчайший путь идёт под прямым углом. Подставь F в исходное уравнение и раздели модуль разности на длину нормали.','d = |22 − 12| / 5 = 2']]],
+['Угол между векторами',3,[
+['Острый угол','Перемножь соответствующие координаты и сложи. Угол между (3, 0) и (2, 2) острый, ведь результат положительный.','a · b = 3 · 2 + 0 · 2 = 6'],
+['Прямой угол','Поверни второй вектор вверх. У ненулевых взаимно перпендикулярных векторов скалярное произведение равно нулю.','(3, 0) · (0, 3) = 0'],
+['Тупой угол','Теперь второй вектор смотрит влево. Сохрани минус при вычислении косинуса. Для меньшего угла между прямыми берут модуль косинуса.','cos φ = −6 / (3√8) = −1/√2　→　135°']]],
+['Кривые второго порядка',4,[
+['Эллипс · сумма','Из любой точки эллипса сумма расстояний до двух фокусов постоянна. Здесь a = 5, b = 3. Вычитай квадраты, чтобы найти фокусы.','c² = 25 − 9 = 16　→　F(±4, 0)'],
+['Гипербола · разность','Постоянен модуль разности расстояний до фокусов. Здесь a = 3, b = 4. Для гиперболы квадраты складываются.','c² = 9 + 16 = 25　→　F(±5, 0)'],
+['Парабола · равенство','Расстояния до фокуса и до директрисы одинаковы. Сравни y² = 8x с y² = 2px. Получишь p = 4.','Фокус (2, 0)　·　Директриса x = −2']]],
+['Объём и ориентация',5,[
+['Площадь основания','Векторы u и v задают параллелограмм. Вектор u × v перпендикулярен основанию. Его длина равна площади основания.','S = |u × v|'],
+['От площади к объёму','Добавь третье ребро w. Скалярное произведение с ним учитывает высоту. Если получилось −30, тройка левая, а объём равен 30.','V = |(u × v) · w| = 30'],
+['Что меняет перестановка','Поменяй u и v местами. Знак смешанного произведения меняется, объём остаётся прежним. Для тетраэдра на этих рёбрах раздели объём на 6.','[v, u, w] = 30　·　V тетраэдра = 5']]]
+]
+function sketch(i,j){
+ if(!i)return diagram(j+1)
+ if(i===3)return conic(j)
+ let z='',g='#226453',r='#b35231'
+ function line(x,y,a,b,c=g,t='',arrow=false){
+ z+='<path d="M'+x+' '+y+'L'+a+' '+b+'" stroke="'+c+'" stroke-width="3" fill="none"/>'
+ if(arrow)z+='<path d="M0 0L-11 -5V5Z" fill="'+c+'" transform="translate('+a+' '+b+') rotate('+Math.atan2(b-y,a-x)*180/Math.PI+')"/>'
+ if(t)z+='<text x="'+(a+5)+'" y="'+(b-6)+'" fill="'+c+'" font-size="16">'+t+'</text>'}
+ if(i===1){
+ line(42,36,258,198)
+ if(!j)line(138,108,183,48,r,'n',true)
+ else{if(j===1)line(114,15,330,177,r)
+ if(j===2)line(105,177,225,17,r)
+ if(j===3)line(186,69,150,117,r)
+ z+='<circle cx="186" cy="69" r="5" fill="#ad4929"/><text x="202" y="52">F</text>'}
+ }else if(i===2){
+ let [x,y]=[[250,76],[170,36],[90,76]][j]
+ line(170,156,290,156,g,'a',true);line(170,156,x,y,r,'b',true)
+ z+='<path d="M205 156 A35 35 0 0 0 '+(170+35*Math.cos((j+1)*Math.PI/4))+' '+(156-35*Math.sin((j+1)*Math.PI/4))+'" stroke="#b35231" fill="none" stroke-width="2"/>'
+ }else{
+ z+='<path d="M60 179h160l76 -48H136Z" fill="#bcdccb"/>'
+ line(60,179,220,179,g,j===2?'v':'u',true);line(60,179,136,131,g,j===2?'u':'v',true)
+ if(j){line(60,179,84,76,r,'w',true);z+='<path d="M84 76h160l76 -48H160L84 76M244 76l-24 103M320 28l-24 103M160 28l-24 103" stroke="#688d7e" fill="none" stroke-width="2"/>'}
+ else line(60,179,60,35,r,'u × v',true)}
+ return '<svg viewBox="0 0 350 210">'+z+'</svg>'
+}
+let pos=[0,0]
+try{pos=JSON.parse(localStorage.getItem('road.read'))||pos}catch{}
+function page(i,j){
+ let [title,id,parts]=lessons[i], [h,p,f]=parts[j],last=j===parts.length-1
+ pos=[i,j];try{localStorage.setItem('road.read',JSON.stringify(pos))}catch{}
+ $('mode').value='r'+i
+ $('box').innerHTML='<div class="bar"><i style="width:'+100*(j+1)/parts.length+'%"></i></div><div class="row"><small>'+title+' · '+(j+1)+' из '+parts.length+'</small><button class="re" onclick="animateFig()">↻ Ещё раз</button></div><h1>'+h+'</h1><figure>'+sketch(i,j)+'</figure><p>'+p+'</p><article>'+f+'</article><div class="row">'+(i||j?'<button style="width:28%" onclick="page('+(j?i:i-1)+','+(j?j-1:lessons[i-1][2].length-1)+')">Назад</button>':'')+'<button class="yes" onclick="'+(last?(i===4?'pick(0)':'page('+(i+1)+',0)'):'page('+i+','+(j+1)+')')+'">'+(last?(i===4?'Проверить себя →':lessons[i+1][0]+' →'):'Следующий шаг →')+'</button></div><button class="re" onclick="pick('+id+')">Тест по теме →</button>'
+ animateFig();scrollTo(0,0)
+}
+function animateFig(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ let n=0
+ for(let e of document.querySelectorAll('figure path,figure line,figure text,figure circle')){
+ e.getAnimations().forEach(a=>a.cancel())
+ if(e.matches('line,path')&&Number(e.getAttribute('stroke-width'))>=1.5&&!e.getAttribute('stroke-dasharray')){
+ let d=e.getTotalLength();e.animate([{strokeDasharray:d+' '+d,strokeDashoffset:d},{strokeDasharray:d+' '+d,strokeDashoffset:0}],{duration:650,delay:Math.min(n++,6)*135,fill:'backwards'})
+ }else if(e.matches('text,circle'))e.animate([{opacity:0},{opacity:1}],{duration:350,delay:500,fill:'backwards'})
+ }}
+$('mode').innerHTML='<optgroup label="Читать по шагам">'+lessons.map(([t],i)=>'<option value="r'+i+'">'+t+'</option>').join('')+'</optgroup><optgroup label="Проверить себя">'+$('mode').innerHTML+'</optgroup>'
+$('mode').onchange=e=>{let v=e.target.value;if(v.startsWith('r'))page(+v.slice(1),0);else if(s&&s.n===+v&&s.i<s.ids.length)draw();else pick(v)}
+page(...pos)
 
+
+</script></html>
