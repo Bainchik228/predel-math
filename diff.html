@@ -1,0 +1,95 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Производные · Карманная шпаргалка</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:740px;background:#faf9f4;color:#203e34;font:17px/1.45 "Segoe UI",sans-serif}section{padding:18px;break-before:page}section:first-of-type{break-before:auto}nav{padding:15px;display:flex;gap:14px;flex-wrap:wrap}a,summary{color:#246554;font-weight:600;cursor:pointer}h1{font:normal 34px Georgia;margin:12px 0}h2{font-size:18px;border-top:1px solid #bbcfc4;padding-top:10px;margin:14px 0 5px}p{margin:5px 0}b{font:normal 20px/1.45 "Cambria Math",serif;display:block;overflow-wrap:anywhere}small{color:#47685a;letter-spacing:1px}aside{background:#e5efe7;padding:12px;border-radius:12px;margin:12px 0}details{margin-top:12px}summary{padding:8px}sup{line-height:0} @page{size:A4;margin:13mm} @media print{body{background:white;font-size:15px}section{padding:0}nav,summary{display:none}b{font-size:18px}h2{font-size:17px}h1{font-size:30px}#test h2{margin-top:30px}#test p{min-height:38px}#test aside{margin-top:26px}}
+</style>
+<nav><a href="#rules">Формулы</a><a href="#steps">Примеры</a><a href="#test">Пробник</a><a href="diff.pdf">PDF</a></nav>
+<section id="rules"><small>01 / 04　 МАТАНАЛИЗ</small><h1>Что писать первым</h1>
+<aside>Здесь u и v — любые функции от x. Если внутри скобок целое выражение, возьми производную снаружи и домножь на производную внутри.</aside>
+<h2>База</h2>
+<b>С′ = 0　 x′ = 1　 (uⁿ)′ = n u<sup>n−1</sup> · u′　 (√u)′ = u′/(2√u)</b>
+<b>(u + v)′ = u′ + v′　 (uv)′ = u′v + uv′</b>
+<b>(u/v)′ = (u′v − uv′)/v²</b>
+<h2>Логарифмы и степени</h2>
+<b>(ln u)′ = u′/u　 (logₐ u)′ = u′/(u ln a)</b>
+<b>(e<sup>u</sup>)′ = e<sup>u</sup> · u′　 (a<sup>u</sup>)′ = a<sup>u</sup> · ln a · u′</b>
+<p>Для логарифма u &gt; 0, основание a &gt; 0, a ≠ 1.</p>
+<h2>Тригонометрия</h2>
+<b>(sin u)′ = cos u · u′　 (cos u)′ = −sin u · u′</b>
+<b>(tg u)′ = u′/cos²u　 (ctg u)′ = −u′/sin²u</b>
+<b>(arcsin u)′ = u′/√(1 − u²)　 (arccos u)′ = −u′/√(1 − u²)</b>
+<b>(arctg u)′ = u′/(1 + u²)　 (arcctg u)′ = −u′/(1 + u²)</b>
+<h2>Если x и в основании, и в показателе</h2>
+<b>y = u<sup>v</sup>, u &gt; 0　→　ln y = v ln u　→　y′ = y · (v′ ln u + v u′/u)</b>
+<h2>Если x и y вперемешку</h2>
+<b>(y²)′ = 2yy′　 (xy)′ = y + xy′　 (sin y)′ = cos y · y′</b>
+Собери всё с y′ слева, вынеси y′ за скобку, раздели на скобку.
+<h2>Если даны x(t) и y(t)</h2>
+<b>k = y′(t)/x′(t)　　dy/dx = k　　d²y/dx² = k′(t)/x′(t)</b>
+Оба раза дели на x′(t). Формулы работают при x′(t) ≠ 0.
+<h2>Если просят дифференциал или несколько производных</h2>
+<b>dy = y′ dx　　d²y = y″(dx)²　　y‴ = (y″)′</b>
+Здесь x независимая переменная. Для y‴ бери производную трижды.
+</section>
+<section id="steps"><small>02 / 04　 РАЗБОР</small><h1>Шесть знакомых типов</h1>
+<h2>1. Сложная функция　·　y = arctg²(2x)</h2>
+Читай снаружи внутрь. Сначала квадрат, потом арктангенс, потом 2x.
+<b>y′ = 2 arctg(2x) · 1/(1 + (2x)²) · 2</b>
+<b>= 4 arctg(2x)/(1 + 4x²)</b>
+<h2>2. Переменная степень　·　y = x<sup>2x</sup>, x &gt; 0</h2>
+Логарифм опускает показатель. Справа получилось произведение.
+<b>ln y = 2x ln x</b><b>y′/y = 2 ln x + 2x · 1/x</b>
+<b>y′ = x<sup>2x</sup>(2 ln x + 2)</b>
+<h2>3. Через параметр　·　x = t², y = t³, t ≠ 0</h2>
+<b>x′(t) = 2t,　y′(t) = 3t²　→　k = 3t²/(2t) = 3t/2</b>
+Теперь возьми производную k по t и снова раздели на 2t.
+<b>y″ по x = (3/2)/(2t) = 3/(4t)</b>
+<h2>4. Неявная функция　·　x² + xy + y² = 7 в точке (1, 2)</h2>
+<b>2x + y + xy′ + 2yy′ = 0</b>
+<b>(x + 2y)y′ = −2x − y</b>
+<b>y′ = −(2x + y)/(x + 2y)　→　−4/5</b>
+Подставляй числа после дифференцирования.
+<h2>5. Дифференциал　·　y = ln(1 + x²)</h2>
+<b>y′ = 2x/(1 + x²)　→　dy = 2x dx/(1 + x²)</b>
+Для второго дифференциала продифференцируй дробь.
+<b>y″ = [2(1 + x²) − 4x²]/(1 + x²)²</b>
+<b>d²y = 2(1 − x²)(dx)²/(1 + x²)²</b>
+<h2>6. Третья производная　·　y = x²e<sup>−x</sup></h2>
+У произведения P · e<sup>−x</sup> каждый раз меняй P на P′ − P. Экспоненту оставляй.
+<b>y′ = (2x − x²)e<sup>−x</sup></b>
+<b>y″ = (x² − 4x + 2)e<sup>−x</sup></b>
+<b>y‴ = (−x² + 6x − 6)e<sup>−x</sup></b>
+</section>
+<section id="test"><small>03 / 04　 САМОПРОВЕРКА</small><h1>Пробник на новых числах</h1>
+<aside>Если сил мало, начни с № 1, 4 и 5. На весь набор дай себе 30 минут. Запиши хотя бы первую строку решения каждой задачи.</aside>
+<h2>1. Найди y′</h2><b>y = sin²(2x) + ln(1 + x²) + e<sup>−3x</sup></b><p></p>
+<h2>2. Найди y′ при x &gt; 0</h2><b>y = x<sup>3x</sup> · 2<sup>x</sup></b><p></p>
+<h2>3. Найди dy/dx и d²y/dx² при t ≠ 0</h2><b>x = t² + 1,　y = t⁴ − 3t²</b><p></p>
+<h2>4. Найди y′ в точке (2, 1)</h2><b>x² + 2xy + 3y² = 11</b><p></p>
+<h2>5. Найди dy и d²y для независимого x</h2><b>y = ln(1 + 3x²)</b><p></p>
+<h2>6. Найди y‴</h2><b>y = x²e<sup>2x</sup></b>
+</section>
+<section><small>04 / 04　 СВЕРКА</small><h1>Ответы и первые шаги</h1><details><summary>Открыть решения</summary>
+<h2>1. Проверь внутренние множители</h2>
+<b>(sin²(2x))′ = 2 sin(2x) cos(2x) · 2</b>
+<b>y′ = 4 sin(2x) cos(2x) + 2x/(1 + x²) − 3e<sup>−3x</sup></b>
+<h2>2. Не забудь умножить на y</h2>
+<b>ln y = 3x ln x + x ln 2</b>
+<b>y′/y = 3 ln x + 3 + ln 2</b>
+<b>y′ = x<sup>3x</sup> · 2<sup>x</sup> · (3 ln x + 3 + ln 2)</b>
+<h2>3. Два деления на 2t</h2>
+<b>k = (4t³ − 6t)/(2t) = 2t² − 3</b><b>d²y/dx² = 4t/(2t) = 2</b>
+<h2>4. У произведения xy два слагаемых</h2>
+<b>2x + 2y + 2xy′ + 6yy′ = 0</b>
+<b>y′ = −(2x + 2y)/(2x + 6y) = −6/10 = −3/5</b>
+<h2>5. У знаменателя тоже есть производная</h2>
+<b>dy = 6x dx/(1 + 3x²)</b>
+<b>y″ = [6(1 + 3x²) − 36x²]/(1 + 3x²)²</b>
+<b>d²y = 6(1 − 3x²)(dx)²/(1 + 3x²)²</b>
+<h2>6. Здесь показатель положительный</h2>
+У каждого многочлена P вычисли P′ + 2P. Сохраняй множитель e<sup>2x</sup>.
+<b>y′ = (2x + 2x²)e<sup>2x</sup></b>
+<b>y″ = (2 + 8x + 4x²)e<sup>2x</sup></b>
+<b>y‴ = (12 + 24x + 8x²)e<sup>2x</sup></b>
+<aside>Закрой ответы и повтори только ту строку, на которой ошибся.</aside>
+</details></section><script>onbeforeprint=()=>document.querySelector('details').open=true</script></html>
+
