@@ -1,6 +1,7 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f6ef"><title>Предел · Маленькие шаги</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:#f7f6ef;color:#243f39;font:17px/1.48 system-ui,sans-serif;padding:0 20px 60px}button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button{background:none;border:none;padding:10px 0;min-height:44px;text-align:left}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:10px 0;border-bottom:1px solid #d5dfd4;margin-bottom:21px}header button:first-child{font:25px Georgia;letter-spacing:-1px}header button:last-child,.minor,a{font-size:15px;color:#326457;text-decoration:underline;text-underline-offset:4px}small,.tag{font-size:14px;color:#506c61}h1,h2{font:normal clamp(30px,5vw,41px)/1.12 Georgia,serif;letter-spacing:-.035em;margin:15px 0}h2{font-size:24px}p{margin:11px 0}main{max-width:600px;margin:auto}figure{margin:18px 0;border-radius:22px;background:#e4ede3;overflow:hidden}figure svg{width:100%;display:block}figure div{padding:0 21px 19px;font:24px/1.45 "Cambria Math",Georgia,serif}sup,sub{line-height:0}article{padding:16px 19px;background:#fffefa;border:1px solid #dfe3d7;border-radius:17px;margin:14px 0}article p:last-child{margin-bottom:0}strong{font-weight:620}.go,.opt,.link{display:block;width:100%;background:#246451;color:white;border-radius:14px;padding:14px 18px;font-weight:580;text-align:center;margin:10px 0;min-height:53px}.opt,.link{background:#fffefa;color:#243f39;border:1px solid #cdd9ce;text-align:left;font:20px/1.35 "Cambria Math",Georgia,serif}.link{font:16px system-ui}.opt span{display:inline-block;font:14px system-ui;color:#5a7162;margin-right:14px}.opt:disabled{opacity:1}.opt.miss{background:#f7e6d9;border-color:#deb799}.opt.hit,.done{background:#deeee1;border-color:#8fbea1}aside{background:#f4ead4;margin:13px 0;padding:16px;border-radius:14px}aside p{padding-top:10px;border-top:1px solid #dacfb6}summary{cursor:pointer;padding:9px 0;color:#336856}details{margin:12px 0}button:hover{filter:brightness(.96)}button:active{transform:translateY(1px)}.math{font:24px/1.45 "Cambria Math",Georgia,serif;margin:16px 0}main *{overflow-wrap:anywhere}.dots{display:flex;gap:6px;flex:1}.dots i{height:6px;border-radius:5px;background:#d9e2d6;flex:1}.dots .lit{background:#30816a}.center{text-align:center}.tag{font-weight:600;letter-spacing:.02em}.fine{font-size:15px}.line{padding:10px 0;border-bottom:1px solid #ddd}.line button{flex:1}.line small{text-align:right}#note{color:#8e421f}.wing{transform-origin:75px 55px;animation:fly 2s ease-in-out infinite alternate}@keyframes fly{to{transform:rotate(-12deg)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}@media(max-width:440px){body{padding:0 16px 42px;font-size:16px}header{margin-bottom:14px;padding:5px 0}figure div,.math{font-size:22px}figure{margin:13px 0}h1{font-size:31px}.opt{padding:12px 13px}article{padding:14px}}
+sup{line-height:.9}.papers{border-top:1px solid #c7d8cc;margin-top:25px;padding-top:6px}.exam .math{font-size:21px}.exam details{border-top:1px solid #dfe3d7;margin:12px 0 0}.result{background:#e5efe4;border-radius:10px;padding:13px;margin:14px 0}.marks{display:flex;gap:7px;margin-top:12px}.marks button{flex:1;text-align:center;border:1px solid #c4d5c7;border-radius:12px;font-size:15px}.marks [aria-pressed=true]{background:#246451;color:white}.marks [data-mark=retry][aria-pressed=true]{background:#f4e1bf;color:#503f24}.report{margin-top:24px}.exam article{break-inside:avoid} @media print{header,button,.report,details,#note{display:none!important}body{padding:0;color:black;background:white;font-size:11pt}main{max-width:none}.exam article{padding:5px 0;border:0;margin:5px 0}.exam .math,.exam p{font-size:12pt;margin:4px 0}.exam h1{font-size:18pt}}
 </style>
 <header><button onclick="home()">Предел <small> / производные</small></button><button onclick="map()">Все темы</button></header><main id="box"></main><p id="note"></p>
 <script>
@@ -54,8 +55,94 @@ L(7,'Три производные без путаницы','Если перед
 
 
 
+chapters.push('Корни и сложные выражения','Разбор работы №23','Разбор работы №38')
+L(8,'Дробная и отрицательная степень','Запись x^(1/n) означает корень степени n. Например, x^(1/2) = √x. Для xᵖ показатель спускается вперёд, даже если он дробный или отрицательный.','(xᵖ)′ = p·xᵖ⁻¹','При x > 0 имеем x^(−p) = 1/x^p. Для x^(1/3) получаем (1/3)x^(1/3 − 1) = (1/3)x^(−2/3) = 1/(3x^(2/3)).',n=>Q('При x > 0 найди производную x^(1/'+n+').','1/('+n+'x^('+(n-1)+'/'+n+'))','x^(1/'+n+')/x','x^(1/'+n+')','Применяй правило степени.','Поставь показатель 1/'+n+' перед x.','Вычти единицу: 1/'+n+' − 1 = −'+(n-1)+'/'+n+'.','Отрицательную степень перенеси в знаменатель: 1/('+n+'x^('+(n-1)+'/'+n+')).'))
+L(8,'Производная квадратного корня','Корень — степень 1/2. Для корня выражения умножь производную корня на производную того, что под ним.','(√u)′ = u′/(2√u)','Для √(1 + 3x²): u′ = 6x, поэтому производная 6x/(2√(1 + 3x²)) = 3x/√(1 + 3x²).',n=>Q('y = √(1 + '+n+'x²). Найди y′.',''+n+'x/√(1 + '+n+'x²)',''+n+'x/(2√(1 + '+n+'x²))',2*n+'x/√(1 + '+n+'x²)','Сними корень как внешнюю функцию.','Положи u = 1 + '+n+'x². Тогда u′ = '+2*n+'x.','Подставь в u′/(2√u): получишь '+2*n+'x/(2√(1 + '+n+'x²)).','Сократи двойку. Ответ '+n+'x/√(1 + '+n+'x²).'))
+L(8,'Производная кубического корня','Кубический корень — степень 1/3. Производную внутреннего выражения вынеси в числитель. Формула работает при u ≠ 0.','(∛u)′ = u′/(3∛(u²))','Для ∛(2 + 4x) производная равна 4/(3∛((2 + 4x)²)).',n=>Q('y = ∛(1 + '+n+'x). Найди y′.',''+n+'/(3∛((1 + '+n+'x)²))','1/(3∛((1 + '+n+'x)²))',''+n+'/∛(1 + '+n+'x)','Вспомни, что показатель корня равен 1/3.','Производная внутренней скобки равна '+n+'.','Формула для кубического корня делит на 3∛(u²).','Подставь u = 1 + '+n+'x: получишь '+n+'/(3∛((1 + '+n+'x)²)).'))
+L(8,'Тангенс и котангенс','Производные тангенса и котангенса различаются знаком и знаменателем. Для сложного аргумента умножь на его производную.','(tg u)′ = u′/cos²u; (ctg u)′ = −u′/sin²u','Для tg(3x) производная 3/cos²(3x). Для ctg(2x) производная −2/sin²(2x).',n=>{let cot=n%2===1,u='('+n+'x)',v=cot?'sin':'cos',sig=cot?'−':'',d='/'+v+'²'+u;return Q('Найди производную '+(cot?'ctg':'tg')+u+'.',sig+n+d,sig+'1'+d,(cot?'':'−')+n+d,'Посмотри на знак в правиле для '+(cot?'котангенса.':'тангенса.'),'Внешний слой даёт '+sig+'1'+d+'.','Аргумент '+n+'x даёт ещё один множитель '+n+'. Получаем '+sig+n+d+'.')})
+L(8,'Арксинус и арккосинус','У arcsin в знаменателе √(1−u²). У arccos тот же знаменатель, но знак минус. Умножь на производную внутреннего аргумента.','(arcsin u)′ = u′/√(1−u²); (arccos u)′ = −u′/√(1−u²)','При |2x| < 1 возьмём u = 2x. Тогда u′ = 2, u² = 4x². Для arcsin(2x) получаем 2/√(1−4x²), а для arccos(2x) получаем −2/√(1−4x²).',n=>{let c=n%2===1,sign=c?'−':'',d='/√(1 − '+n*n+'x²)';return Q('Найди производную '+(c?'arccos':'arcsin')+'('+n+'x), |'+n+'x| < 1.',sign+n+d,sign+'1'+d,(c?'':'−')+n+d,'Под корнем стоит единица минус квадрат всего аргумента.','u = '+n+'x. Поэтому u′ = '+n+', а u² = '+n*n+'x².',(c?'Для arccos добавь минус. ':'У arcsin знак плюс. ')+'Ответ '+sign+n+d+'.')})
+L(8,'Свойства логарифмов','Произведение под логарифмом превращается в сумму. При положительных аргументах степень выносится множителем. ln(eᵘ) = u.','ln(ab)=ln a+ln b; ln(aᵖ)=p ln a','ln(x²eˣ)=2ln x+x при x>0. Для корня в знаменателе ln(1/√x) = ln(x^(−1/2)) = −½ ln x.',n=>Q('Упрости ln(x^('+n+') · e^(2x)), x > 0.',''+n+' ln x + 2x','ln('+n+'x) + 2x',''+n+' ln x · 2x','Раздели логарифм произведения на два слагаемых.','Первый множитель даёт ln(x^('+n+')).','Степень '+n+' вынеси вперёд, а ln(e^(2x)) равно 2x.','Итого '+n+' ln x + 2x.'))
+L(8,'Как сократить тригонометрическую дробь','Замени тангенс отношением синуса к косинусу. Сокращать можно только ненулевые множители.','tg t = sin t / cos t<br>sin²t + cos²t = 1','При sin t · cos t ≠ 0 дробь 7 tg t /(sin t cos t) равна 7 sin t /(cos t · sin t · cos t) = 7/cos²t.<br>Ещё один полезный ход. В (sin t + cos t)² + (cos t − sin t)² смешанные члены сокращаются. Остаётся 2(sin²t + cos²t) = 2.',n=>Q('Упрости '+n+' tg t /(sin t cos t) при sin t · cos t ≠ 0.',n+'/cos²t',n+'/cos t',n+'/sin²t','Запиши tg t как дробь.','Получишь '+n+' sin t /(cos t · sin t · cos t).','Сократи sin t. Внизу останется cos t · cos t = cos²t.'))
+L(8,'Четыре слоя подряд','Снаружи логарифм, под ним арккосинус, затем корень, затем линейная функция. Пиши по одному множителю на каждый слой.','v = √u<br>(ln(arccos v))′ = −v′ / (arccos(v) · √(1 − v²))','Для y = ln(arccos √(7x)) при 0 < 7x < 1 берём v = √(7x).<br>1. Логарифм даёт 1/arccos(v).<br>2. Арккосинус даёт −1/√(1 − v²).<br>3. Корень даёт 1/(2v).<br>4. От 7x остаётся 7.<br>Итого y′ = −7/(2v · arccos(v) · √(1 − v²)).',n=>{let d='/(2v · arccos(v) · √(1 − v²))';return Q('y = ln(arccos v), v = √('+n+'x), 0 < v < 1. Найди y′.','−'+n+d,n+d,'−1'+d,'У какого слоя будет минус?','Из ln и arccos получаем −1/(arccos(v) · √(1 − v²)).','От √('+n+'x) получим '+n+'/(2v). Перемножь обе дроби.')})
+L(8,'Произведение поверх дроби','Для произведения используй (uv)′=u′v+uv′. Затем производную дроби вычисли правилом частного.','(N/w)′=(N′w−Nw′)/w²','Пусть y = xeˣ/(x+1). Тогда N′ = eˣ + xeˣ = eˣ(x+1).<br>y′ = eˣ((x+1)² − x)/(x+1)² = eˣ(x² + x + 1)/(x+1)².',n=>Q('Найди производную y = x eˣ/(x + '+n+').','eˣ(x² + '+n+'x + '+n+')/(x + '+n+')²','eˣ/(x + '+n+')','eˣ(x + 1)/(x + '+n+')²','Сначала возьми производную числителя как произведения.','N=xeˣ, поэтому N′=eˣ(x+1).','По правилу частного y′=[N′(x+'+n+')−N]/(x+'+n+')².','Вынеси eˣ. Сверху (x+1)(x+'+n+')−x = x²+'+n+'x+'+n+'.'))
+L(8,'Степень с экспонентой наверху','Обозначь показатель через v. При x > 0 запиши ln y = v ln x, возьми производную произведения и умножь на y.','y = xᵛ → y′ = y(v′ ln x + v/x)<br>(eᵘ)′ = eᵘ · u′','Для v = e<sup>7x</sup> получаем v′ = 7v. Подставляем в правило, y′ = y(7v ln x + v/x) = yv(7 ln x + 1/x).',n=>Q('y = xᵛ, v = e<sup>'+n+'x</sup>, x > 0. Найди y′.','yv('+n+' ln x + 1/x)','y('+n+' ln x + 1/x)','yv(ln x + 1/x)','Сначала найди v′.','v′ = '+n+'v. После логарифмирования y′/y = '+n+'v ln x + v/x.','Вынеси v из обоих слагаемых и умножь на y.'))
+L(8,'Параметр и два произведения','Найди производные по t. Сократи общий множитель. После производной дроби снова раздели на x′(t).','k = y′(t)/x′(t)<br>d²y/dx² = k′(t)/x′(t)','x = t eᵗ, y = 7eᵗ. Тогда x′ = eᵗ(1 + t), y′ = 7eᵗ.<br>k = 7/(1 + t). По правилу дроби k′ = −7/(1 + t)².<br>Делим на eᵗ(1 + t). Ответ −7/(eᵗ(1 + t)³).',n=>Q('x = t eᵗ, y = '+n+'eᵗ, t ≠ −1. Найди d²y/dx².','−'+n+'/(eᵗ(1 + t)³)','−'+n+'/(1 + t)²',n+'/(eᵗ(1 + t)³)','У x два множителя.','x′ = eᵗ + t eᵗ, y′ = '+n+'eᵗ, поэтому k = '+n+'/(1 + t).','k′ = −'+n+'/(1 + t)². Теперь раздели на eᵗ(1 + t).'))
+L(8,'Вторая производная квадрата арксинуса','Сначала правило цепочки для квадрата, затем производная произведения. Обозначь A=arcsin x, тогда y′=2AA′ и y″=2(A′²+AA″).','A′=1/√(1−x²); A″=x/(1−x²)^(3/2)','При |x| < 1 дифференцируем A′ = (1−x²)^(−1/2). Получаем A″ = (−1/2)(1−x²)^(−3/2) · (−2x). Для y = (arcsin x)² имеем y′ = 2AA′. По правилу произведения y″=2/(1−x²)+2x arcsin(x)/(1−x²)^(3/2). Если перед квадратом стоит число, умножь на него оба слагаемых.',n=>Q('Для y='+n+'(arcsin x)² найди y″.',2*n+'/(1−x²)+'+2*n+'x arcsin(x)/(1−x²)^(3/2)',2*n+'/(1−x²)',2*n+'/(1−x²)−'+2*n+'x arcsin(x)/(1−x²)^(3/2)','Сначала y′='+2*n+' arcsin(x)/√(1−x²).','Пусть A=arcsin x. Тогда y′='+2*n+'AA′.','y″='+2*n+'(A′²+AA″), где A′=1/√(1−x²), A″=x/(1−x²)^(3/2).','Подставь A и сложи с плюсом. Множитель перед обоими слагаемыми равен '+2*n+'.'))
+L(9,'№1 · Сумма из трёх частей','Восстановленный пример. Запиши A, B и C на разных строках. Для каждого слагаемого двигайся снаружи внутрь. Производные слоёв перемножай, результаты трёх строк сложи.','(A + B + C)′ = A′ + B′ + C′','Читаем запись как y = arctg²(tg(x/2) + 1) + ln(arccos √(1 − e<sup>4x</sup>)) + ∛((x + 2)/(x − 2)). Считаем там, где все знаменатели отличны от нуля и выражения определены.<br><br><b>A.</b> Пусть u = tg(x/2) + 1. Тогда u′ = 1/(2 cos²(x/2)). Квадрат даёт 2 arctg u, арктангенс даёт 1/(1 + u²). Двойки сокращаются.<br>A′ = arctg u / ((1 + u²) cos²(x/2)).<br><br><b>B.</b> Пусть v = √(1 − e<sup>4x</sup>). Корень даёт v′ = −2e<sup>4x</sup>/v. Логарифм и арккосинус дают −v′/(arccos(v) · √(1 − v²)). Минусы сокращаются.<br>B′ = 2e<sup>4x</sup>/(v · arccos(v) · √(1 − v²)).<br><br><b>C.</b> Пусть w = (x + 2)/(x − 2). Тогда w′ = ((x − 2) − (x + 2))/(x − 2)² = −4/(x − 2)².<br>C′ = −4/(3(x − 2)² ∛(w²)).<br><br>Ответ y′ = A′ + B′ + C′. Три строки выше можно оставить без общего знаменателя.',n=>{
+let u='tg(x/'+n+') + 1',d='/(('+n+' cos²(x/'+n+')) · (1 + u²))'
+return Q('Отработай часть A. Найди (arctg² u)′, где u = '+u+'.','2 arctg(u)'+d,'arctg(u)'+d,'2 arctg(u)/('+n+' cos²(x/'+n+'))','Начни с квадрата. Двойка исчезнет только после сокращения.','Квадрат и арктангенс вместе дают 2 arctg(u) · u′/(1 + u²).','От x/'+n+' останется 1/'+n+'. Тогда u′ = 1/('+n+' cos²(x/'+n+')).','Перемножь и оставь дробь без сокращения.')})
+L(9,'№2 · Степень на показательную функцию','При x > 0 возьми ln от произведения. Степени выйдут вперёд. У первого слагаемого два переменных множителя.','ln(uv) = ln u + ln v<br>(ln y)′ = y′/y','y = x<sup>2ˣ</sup> · 5ˣ.<br>1. ln y = 2ˣ ln x + x ln 5.<br>2. У 2ˣ производная 2ˣ ln 2, у ln x она равна 1/x. Поэтому y′/y = 2ˣ ln 2 · ln x + 2ˣ/x + ln 5.<br>3. Умножаем на y. Получаем y′ = y(2ˣ ln 2 · ln x + 2ˣ/x + ln 5).',n=>Q('y = x<sup>2ˣ</sup> · '+n+'ˣ, x > 0. Найди y′.','y(2ˣ ln 2 · ln x + 2ˣ/x + ln '+n+')','y(2ˣ ln 2 · ln x + ln '+n+')','y(2ˣ ln 2 · ln x + 2ˣ/x)','Какой член даёт второй множитель после логарифмирования?','ln y = 2ˣ ln x + x ln '+n+'.','От первого произведения выйдет 2ˣ ln 2 · ln x + 2ˣ/x. От второго слагаемого останется ln '+n+'.','Слева стоит y′/y. Умножь всю сумму на y.'))
+L(9,'№3 · Экспонента с синусом и косинусом','Производные по t берутся по правилу произведения. После первого деления сократи eᵗ. После второго eᵗ останется снизу. Работаем при x′(t) ≠ 0.','k = y′(t)/x′(t)<br>d²y/dx² = k′(t)/x′(t)','x = eᵗ sin t, y = eᵗ cos t.<br>1. A = sin t + cos t, B = cos t − sin t. Тогда x′ = eᵗA, y′ = eᵗB, k = B/A.<br>2. A′ = B, B′ = −A. По правилу дроби k′ = (−A² − B²)/A². Смешанные члены сокращаются, A² + B² = 2(sin²t + cos²t) = 2.<br>3. Делим −2/A² на eᵗA. Ответ −2/(eᵗA³).',n=>Q('x = eᵗ sin t, y = '+n+'eᵗ cos t. A = sin t + cos t ≠ 0. Найди d²y/dx².','−'+2*n+'/(eᵗA³)','−'+2*n+'/A²','−2/(eᵗA³)','Коэффициент перед y остаётся при обоих дифференцированиях.','Пусть B = cos t − sin t. Тогда k = '+n+'B/A.','k′ = −'+n+'(A² + B²)/A² = −'+2*n+'/A².','Раздели на eᵗA. Внизу получится eᵗA³.'))
+L(9,'№6 · Третий шаг с экспонентой','В работе №23 видны №1, 2, 3 и 6. В этом задании каждый штрих меняет только многочлен перед экспонентой.','(P e<sup>−ax</sup>)′ = (P′ − aP)e<sup>−ax</sup>','y = x²e<sup>−x</sup>. Здесь a = 1.<br>1. P₁ = 2x − x².<br>2. P₂ = 2 − 2x − (2x − x²) = x² − 4x + 2.<br>3. P₃ = 2x − 4 − (x² − 4x + 2) = −x² + 6x − 6.<br>Ответ y‴ = (−x² + 6x − 6)e<sup>−x</sup>.<br>Если a меняется, то P₁ = 2x − ax², P₂ = a²x² − 4ax + 2. Снова вычитаем aP₂ из P₂′. Итого P₃ = −a³x² + 6a²x − 6a.',n=>{
+let p=n*n
+return Q('y = x²e<sup>−'+n+'x</sup>. Какой многочлен стоит перед экспонентой в y‴?','−'+n*p+'x² + '+6*p+'x − '+6*n,p+'x² − '+4*n+'x + 2','−'+n*p+'x² + '+6*p+'x + '+6*n,'Каждый раз вычитай многочлен, умноженный на '+n+'.','P₁ = 2x − '+n+'x².','P₂ = 2 − '+2*n+'x − '+n+'P₁ = '+p+'x² − '+4*n+'x + 2.','P₃ = '+2*p+'x − '+4*n+' − '+n+'P₂. Раскрой скобки. Свободный член равен −'+6*n+'.')})
+L(10,'№1 · Корень, дробь и произведение','Условие на листе видно не целиком. Ниже учебная реконструкция по различимым частям. Сначала разметь числитель и знаменатель, затем два множителя второго слагаемого.','(u/v)′ = (u′v − uv′)/v²<br>(fg)′ = f′g + fg′','Возьмём y = √(x² + 2)/x² + e<sup>sin x</sup>(x − cos(3x)), x ≠ 0.<br><br>1. r = √(x² + 2), r′ = 2x/(2r) = x/r. Производная r/x² равна (x³/r − 2xr)/x⁴ = (x² − 2r²)/(x³r) = −(x² + 4)/(x³r).<br><br>2. У экспоненты производная e<sup>sin x</sup> cos x. У второй скобки производная 1 + 3 sin(3x).<br><br>3. Собираем y′ = −(x² + 4)/(x³r) + e<sup>sin x</sup>((x − cos(3x)) cos x + 1 + 3 sin(3x)).',n=>Q('Найди производную r/x², где r = √(x² + '+n+'), x ≠ 0.','−(x² + '+2*n+')/(x³r)','−(x² + '+n+')/(x³r)','(x² + '+2*n+')/(x³r)','У корня r′ = x/r.','По правилу дроби получаем (x³/r − 2xr)/x⁴.','Домножь верх и низ на r и сократи x. Останется (x² − 2r²)/(x³r).','Вставь r² = x² + '+n+'. Сверху получишь −x² − '+2*n+'.'))
+L(10,'№2 · Арктангенс в показателе','Сначала назови весь показатель v. Внутри него последовательно возьми производные экспоненты, арктангенса и квадрата.','y = xᵛ, x > 0<br>y′ = y(v′ ln x + v/x)','y = x<sup>e<sup>arctg(x²)</sup></sup>. Пусть v = e<sup>arctg(x²)</sup>.<br>1. (arctg(x²))′ = 2x/(1 + (x²)²) = 2x/(1 + x⁴).<br>2. v′ = v · 2x/(1 + x⁴).<br>3. Из ln y = v ln x получаем y′/y = v′ ln x + v/x.<br>4. y′ = yv(2x ln x/(1 + x⁴) + 1/x).',n=>Q('y = xᵛ, v = e<sup>arctg('+n+'x²)</sup>, x > 0. Найди y′.','yv('+2*n+'x ln x/(1 + '+n*n+'x⁴) + 1/x)','yv('+2*n+'x ln x/(1 + '+n+'x⁴) + 1/x)','yv('+2*n+'x ln x/(1 + '+n*n+'x⁴))','Квадрат в знаменателе относится ко всему аргументу.','Внутри арктангенса u = '+n+'x², u′ = '+2*n+'x, u² = '+n*n+'x⁴.','v′ = v · '+2*n+'x/(1 + '+n*n+'x⁴).','Вставь v′ в y(v′ ln x + v/x) и вынеси v.'))
+L(10,'№3 · Квадраты косинуса и тангенса','При sin t · cos t ≠ 0 замени tg t на sin t/cos t. Упрощай до повторного дифференцирования.','k = y′(t)/x′(t)<br>d²y/dx² = k′(t)/x′(t)','x = cos²t, y = tg²t.<br>1. x′ = −2 cos t sin t. y′ = 2 tg t/cos²t = 2 sin t/cos³t.<br>2. Делим y′ на x′. После сокращения 2 sin t имеем k = −1/cos⁴t.<br>3. k′ = −(−4) cos⁻⁵t · (−sin t) = −4 sin t/cos⁵t.<br>4. Делим на −2 cos t sin t и получаем 2/cos⁶t.',n=>Q('x = cos²t, y = '+n+' tg²t. Найди d²y/dx² при sin t · cos t ≠ 0.',2*n+'/cos⁶t','−'+n+'/cos⁴t','−'+2*n+'/cos⁶t','Найди первую производную и оставь коэффициент перед ней.','x′ = −2 cos t sin t, y′ = '+2*n+' sin t/cos³t. Поэтому k = −'+n+'/cos⁴t.','k′ = −'+4*n+' sin t/cos⁵t.','Раздели на x′. Два минуса исчезнут, sin t сократится.'))
+L(10,'№4 · Неявная функция под косинусом','По записи на листе разбираем a cos²(x + y) = b, где a и b постоянны. Когда берёшь производную суммы x + y, обязательно оставь 1 + y′.','(cos² u)′ = −2 cos u sin u · u′','Пусть a ≠ 0 и 0 < b/a < 1. Тогда ни синус, ни косинус не равны нулю.<br>1. u = x + y. Производная правой части равна 0.<br>2. −2a cos u sin u · (1 + y′) = 0.<br>3. Делим на ненулевой множитель. Получаем 1 + y′ = 0, откуда y′ = −1.<br>При b/a = 0 или 1 так делить нельзя. На каждой непрерывной ветви x + y — константа, и y′ тоже равна −1.',n=>Q('2 cos²('+n+'x + y) = 1. Найди y′.','−'+n,''+n,'−1','Обозначь выражение внутри косинуса через u.','u′ = '+n+' + y′. Из условия cos²u = 1/2, поэтому sin²u = 1/2.','−4 cos u sin u · ('+n+' + y′) = 0.','Делим на ненулевой множитель. Получаем '+n+' + y′ = 0.'))
+L(10,'№5 · Логарифм с корнем внизу','В записи читается логарифм по основанию 5. Порядок дифференциала неясен, поэтому разберём оба при независимом x.','logₐ(1/√u) = −ln u/(2 ln a)<br>dy = y′ dx, d²y = y″(dx)²','y = log₅(1/√(1 − x⁴)), |x| < 1.<br>1. Степень −½ выходит перед логарифмом. Получаем −ln(1 − x⁴)/(2 ln 5).<br>2. Производная скобки −4x³. Сокращаем −4 с −2. Первый дифференциал dy = 2x³ dx / ((1 − x⁴) ln 5).<br>3. Если нужен второй, берём производную дроби ещё раз. Сверху 6x²(1 − x⁴) + 8x⁶ = 2x²(3 + x⁴).<br>4. d²y = 2x²(3 + x⁴)(dx)² / ((1 − x⁴)² ln 5).',n=>Q('y = log<sub>'+n+'</sub>(1/√(1 − x⁴)), |x| < 1. Найди dy.','2x³ dx / ((1 − x⁴) ln '+n+')','−2x³ dx / ((1 − x⁴) ln '+n+')','2x³ dx / (1 − x⁴)','Перепиши корень в знаменателе как степень −½.','y = −ln(1 − x⁴)/(2 ln '+n+').','От скобки останется −4x³. Умножь на −1/2 и раздели на (1 − x⁴) ln '+n+'.','Два минуса дают плюс. Для dy допиши dx.'))
+L(10,'№6 · Дважды по арксинусу','В записи видна вторая производная. Раздели вычисления на две строки для u и две для квадрата.','y = u² → y′ = 2uu′<br>y″ = 2(u′)² + 2uu″','y = (arcsin x)² при |x| < 1.<br>1. u = arcsin x, D = 1 − x². Тогда u′ = 1/√D.<br>2. u″ = (−1/2)D<sup>−3/2</sup>(−2x) = x/D<sup>3/2</sup>.<br>3. y′ = 2 arcsin(x)/√D.<br>4. По правилу произведения y″ = 2/D + 2x arcsin(x)/D<sup>3/2</sup>.<br>Если внутри arcsin стоит ax, то каждое дифференцирование по x добавляет множитель a.<br>Например, для u = arcsin(7x) и D = 1 − 49x² получим u′ = 7/√D, u″ = 343x/D<sup>3/2</sup>. Значит, (u²)″ = 98/D + 686xu/D<sup>3/2</sup>.',n=>Q('u = arcsin('+n+'x), D = 1 − '+n*n+'x² > 0. Найди (u²)″.',2*n*n+'/D + '+2*n**3+'xu/D<sup>3/2</sup>',2*n+'/D + '+2*n*n+'xu/D<sup>3/2</sup>',2*n*n+'/D − '+2*n**3+'xu/D<sup>3/2</sup>','Сначала выпиши u′ и u″.','u′ = '+n+'/√D, D′ = −'+2*n*n+'x.','u″ = '+n+' · (−1/2) · D<sup>−3/2</sup> · (−'+2*n*n+'x) = '+n**3+'x/D<sup>3/2</sup>.','Подставь в 2(u′)² + 2uu″. Перед первым членом получится '+2*n*n+', перед вторым '+2*n**3+'.'))
+
+const papers=[
+[
+[46,'Найди y′. Можно отвечать суммой трёх дробей.','y = arctg²(tg(2x) + 1) + ln(arccos √x) + ∛((x + 2)/(x + 1)), 0 < x < 1, cos(2x) ≠ 0',
+'Обозначь u = tg(2x) + 1, v = (x + 2)/(x + 1). Сначала найдём три производные отдельно.',
+'u′ = 2/cos²(2x). Поэтому (arctg² u)′ = 4 arctg u / ((1 + u²) cos²(2x)).',
+'У ln делим производную аргумента на сам аргумент. Из arccos получаем −1/√(1 − x), из √x ещё 1/(2√x).',
+'У дроби v′ = ((x + 1) − (x + 2))/(x + 1)² = −1/(x + 1)². Производная ∛v равна v′/(3∛(v²)).',
+'y′ = 4 arctg u / ((1 + u²) cos²(2x)) − 1/(2√x · √(1 − x) · arccos √x) − 1/(3(x + 1)² ∛(v²)).'],
+[47,'Найди y′ при x > 0.','y = x<sup>3ˣ</sup> · 4ˣ',
+'Логарифм произведения равен сумме. Получаем ln y = 3ˣ ln x + x ln 4.',
+'Слева будет y′/y. Справа у первого произведения меняются оба множителя, поэтому выходит 3ˣ ln 3 · ln x + 3ˣ/x. От второго слагаемого остаётся ln 4.',
+'y′ = x<sup>3ˣ</sup> · 4ˣ · (3ˣ ln 3 · ln x + 3ˣ/x + ln 4).'],
+[48,'Найди d²y/dx² там, где x′(t) ≠ 0.','x = e<sup>2t</sup> sin t,　y = e<sup>2t</sup> cos t',
+'Пусть A = 2 sin t + cos t, B = 2 cos t − sin t. По правилу произведения x′ = e<sup>2t</sup>A, y′ = e<sup>2t</sup>B.',
+'Первая производная по x равна k = B/A. Так как A′ = B и B′ = −A, то k′ = (−A² − B²)/A². После раскрытия квадратов A² + B² = 5.',
+'Делим k′ на x′(t). Получаем d²y/dx² = −5 / (e<sup>2t</sup> (2 sin t + cos t)³).'],
+[30,'Найди y′ в точке (3, −3).','x² + sin(x + y) = 9',
+'Дифференцируй по x. Получится 2x + cos(x + y) · (1 + y′) = 0.',
+'В точке cos(3 − 3) = 1. Поэтому 6 + 1 + y′ = 0.',
+'y′ = −7.'],
+[29,'Найди второй дифференциал. Переменная x независимая.','y = ln(2 + x²)',
+'y′ = 2x/(2 + x²). Производную этой дроби считаем ещё раз.',
+'Сверху получаем 2(2 + x²) − 2x · 2x = 4 − 2x². Снизу (2 + x²)².',
+'d²y = (4 − 2x²)(dx)² / (2 + x²)².'],
+[49,'Найди y‴.','y = x² e<sup>−2x</sup>',
+'При каждом шаге у P e<sup>−2x</sup> остаётся та же экспонента. Многочлен меняется на P′ − 2P.',
+'Первый шаг даёт 2x − 2x². Второй даёт 2 − 4x − 2(2x − 2x²) = 4x² − 8x + 2.',
+'Третий шаг даёт 8x − 8 − 2(4x² − 8x + 2).',
+'y‴ = (−8x² + 24x − 12)e<sup>−2x</sup>.']
+],[
+[50,'Найди y′ при 0 < x < 2.','y = √(x² + 1)/x² + e<sup>sin x</sup>(x − cos(2x)) + arcsin(x/2)',
+'Пусть r = √(x² + 1). Тогда r′ = x/r. Производная r/x² равна (x³/r − 2xr)/x⁴ = −(x² + 2)/(x³r).',
+'У произведения производная первого множителя равна e<sup>sin x</sup> cos x, а второго 1 + 2 sin(2x). Знак плюс появляется из-за двух минусов.',
+'У arcsin(x/2) получаем (1/2)/√(1 − x²/4) = 1/√(4 − x²).',
+'y′ = −(x² + 2)/(x³√(x² + 1)) + e<sup>sin x</sup>((x − cos(2x)) cos x + 1 + 2 sin(2x)) + 1/√(4 − x²).'],
+[51,'Найди y′ при x > 0.','y = x<sup>e<sup>arctg(3x)</sup></sup>',
+'Обозначим показатель v = e<sup>arctg(3x)</sup>. Тогда ln y = v ln x.',
+'Из арктангенса получаем 3/(1 + 9x²), значит v′ = 3v/(1 + 9x²). Применяем правило произведения, y′/y = v′ ln x + v/x.',
+'y′ = y · v · (3 ln x/(1 + 9x²) + 1/x), где v = e<sup>arctg(3x)</sup>.'],
+[52,'Найди d²y/dx² при sin t · cos t ≠ 0.','x = cos²t,　y = 3 tg²t',
+'x′ = −2 cos t sin t, y′ = 6 tg t/cos²t. Делим и заменяем tg t на sin t/cos t. Получаем k = −3/cos⁴t.',
+'По правилу степени k′ = −3 · (−4) · cos⁻⁵t · (−sin t) = −12 sin t/cos⁵t.',
+'Делим на −2 cos t sin t. Получаем d²y/dx² = 6/cos⁶t.'],
+[53,'Найди y′.','2 cos²(2x + y) = 1',
+'Пусть u = 2x + y. Тогда u′ = 2 + y′. После дифференцирования получаем −4 cos u sin u · (2 + y′) = 0.',
+'Из условия cos²u = 1/2, поэтому sin²u = 1/2. Оба множителя отличны от нуля. Делим на −4 cos u sin u.',
+'2 + y′ = 0, значит y′ = −2.'],
+[54,'Найди первый дифференциал при |x| < 1.','y = log₃(1/√(1 − x⁶))',
+'Под логарифмом стоит (1 − x⁶)<sup>−1/2</sup>. Выносим степень и меняем основание. Получаем y = −ln(1 − x⁶)/(2 ln 3).',
+'У внутренней скобки производная −6x⁵. Два минуса дают плюс, 6/2 = 3.',
+'dy = 3x⁵ dx / ((1 − x⁶) ln 3).'],
+[55,'Найди y″ при |x| < 1/2.','y = (arcsin(2x))²',
+'Пусть u = arcsin(2x), D = 1 − 4x². Тогда u′ = 2/√D и y′ = 4u · D<sup>−1/2</sup>.',
+'Производная D<sup>−1/2</sup> равна (−1/2)D<sup>−3/2</sup> · (−8x) = 4x/D<sup>3/2</sup>. У произведения два слагаемых.',
+'y″ = 8/(1 − 4x²) + 16x arcsin(2x)/(1 − 4x²)<sup>3/2</sup>.']
+]]
+
+
 const key='predel.tiny.1',box=document.getElementById('box')
-let s={at:0,stage:'read',done:{},weak:{},runs:{},award:{},hint:0,wrong:[],pick:0,returnTo:null}
+let s={seed:0,at:0,stage:'read',done:{},weak:{},runs:{},award:{},hint:0,wrong:[],pick:0,returnTo:null}
 try{Object.assign(s,JSON.parse(localStorage.getItem(key))||{})}catch{}
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(s))}catch{document.getElementById('note').textContent='Браузер заблокировал сохранение. Можно продолжать в этой вкладке.'}}
 const B=(t,f,c='go')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>'
@@ -70,9 +157,9 @@ function show(html){box.innerHTML=html;scrollTo(0,0)}
 function reset(){s.used=false;s.hint=0;s.wrong=[];s.stage='ask';s.seed=Math.floor(Math.random()*6);save()}
 function openLesson(i){if(i!==s.at){s.at=i;s.pick=0;reset();s.stage='read'}save();home()}
 function start(){reset();home()}
-function map(){
-let list=chapters.map((c,id)=>'<details '+(id===levels[s.at].c?'open':'')+'><summary>'+c+' · '+levels.filter((v,i)=>v.c===id&&s.done[i]).length+'/'+levels.filter(v=>v.c===id).length+'</summary>'+levels.map((l,i)=>l.c===id?'<div class="row line">'+B(l.title,'openLesson('+i+')','')+'<small>'+(s.weak[i]?'Повторить':s.done[i]?'✓ Пройдено':i===s.at?'Здесь':'')+'</small></div>':'').join('')+'</details>').join('')
-show('<small>Пройдено '+total()+' из '+levels.length+'</small><h1>Карта занятий</h1>'+B('Продолжить · '+levels[s.at].title,'home()')+weakLinks()+list+'<article><strong>Как устроен урок</strong><p>Правило, пример и три попытки на разных числах. Подсказка бесплатная. После неё тема останется в повторении до самостоятельного ответа.</p><small>Прогресс хранится только в этом браузере. При переходе в другой урок незаконченная задача начнётся заново.</small></article><p>'+aLink+'　<a href="./diff.html#test">Пробник на бумаге</a></p><a href="./week.html#paper/higher">Шесть заданий посложнее</a>')
+function map(){clearRoute()
+let list=chapters.map((c,id)=>'<details '+(id===levels[s.at].c?'open':'')+'><summary>'+c+' · '+levels.filter((v,i)=>v.c===id&&s.done[i]).length+'/'+levels.filter(v=>v.c===id).length+'</summary>'+levels.map((l,i)=>l.c===id?'<div class="row line">'+B((i+1)+'. '+l.title,'openLesson('+i+')','')+'<small>'+(s.weak[i]?'Повторить':s.done[i]?'✓ Пройдено':i===s.at?'Здесь':'')+'</small></div>':'').join('')+'</details>').join('')
+show('<small>Пройдено '+total()+' из '+levels.length+'</small><h1>Карта занятий</h1>'+B('Продолжить · '+levels[s.at].title,'home()')+B('К двум пробникам ↓',"document.querySelector(&quot;.papers&quot;).scrollIntoView()",'minor')+weakLinks()+list+paperLinks()+'<article><strong>Как устроен урок</strong><p>Правило, пример и три попытки на разных числах. Подсказка бесплатная. После неё тема останется в повторении до самостоятельного ответа.</p><small>Прогресс хранится только в этом браузере. При переходе в другой урок незаконченная задача начнётся заново.</small></article><p>'+aLink+'　<a href="./diff.html#test">Дополнительная практика</a></p><a href="./week.html#paper/higher">Шесть заданий посложнее</a>')
 }
 function weakLinks(){let w=Object.keys(s.weak);return w.length?'<h2>Попробовать без помощи</h2>'+w.map(i=>B(levels[i].title,'repeat('+i+')','link')).join(''):''}
 function repeat(i){s.at=i;s.pick=0;reset();s.stage='read';save();home()}
@@ -81,14 +168,14 @@ let n=2+((s.pick+(s.runs[s.at]||0))%5)
 if(levels[s.at].title==='Многочлен и экспонента')n++
 return levels[s.at].make(n)
 }
-function home(){
+function home(){clearRoute()
 let l=levels[s.at],q=current()
 if(s.stage==='read'){
 show(heading(l)+'<h1>'+l.title+'</h1><p>'+l.rule+'</p><figure>'+scene()+'<div>'+l.formula+'</div></figure><article><small>На примере</small><p>'+l.example+'</p></article>'+B(s.at===0?'Попробовать один вопрос →':'К первому вопросу →','start()')+'<div class="center"><small>Без таймера · можно остановиться после любого шага</small></div>')
 return}
 if(s.stage==='end'){
-let last=s.at===levels.length-1, nxt=levels.findIndex((v,i)=>!s.done[i])
-show(heading(l)+'<h1>Три задачи решены</h1><figure>'+scene()+'<div>'+l.formula+'</div></figure><p>'+ (s.weak[s.at]?'Оставил эту тему для повторения.':'Последний пример ты решил самостоятельно.')+' Пройдено уроков — '+total()+'.</p>'+(last&&nxt<0?'<a class="go" href="./diff.html#test">К пробнику →</a>':B('Дальше · '+levels[last?nxt:s.at+1].title,'openLesson('+(last?nxt:s.at+1)+')'))+B('На сегодня хватит','pause()','link')+B('Ещё три примера','repeat('+s.at+')','minor')+weakLinks())
+let last=s.at===levels.length-1
+show(heading(l)+'<h1>Три задачи решены</h1><figure>'+scene()+'<div>'+l.formula+'</div></figure><p>'+ (s.weak[s.at]?'Оставил эту тему для повторения.':'Последний пример ты решил самостоятельно.')+' Пройдено уроков — '+total()+'.</p>'+(last?paperLinks():B('Дальше · '+levels[s.at+1].title,'openLesson('+(s.at+1)+')'))+B('На сегодня хватит','pause()','link')+B('Ещё три примера','repeat('+s.at+')','minor')+weakLinks())
 return}
 let correct=s.stage==='correct'
 let order=[[0,1,2],[1,0,2],[2,1,0],[1,2,0],[0,2,1],[2,0,1]][s.seed]
@@ -112,6 +199,36 @@ else{s.pick++;reset()}
 save();home()
 }
 function pause(){show('<h1>Можно отдохнуть</h1><figure>'+scene()+'<div>'+levels[s.at].title+'</div></figure><p>Остановились на задаче '+(s.pick+1)+' из 3. Открой эту же ссылку в этом браузере, когда захочешь вернуться.</p>'+B('Продолжить','home()')+B('Карта занятий','map()','minor'))}
-home()
+const examName=i=>'Пробник '+(i?'Б':'А')
+function summaryPaper(i){
+ const marks=s.papers?.[i]||{}
+ return Object.keys(marks).length?'Проверено '+Object.keys(marks).length+' из 6':'6 задач'
+}
+function paperLinks(){
+ return '<section class="papers"><h2>На чистом листе</h2><p>Два новых варианта по мотивам работ №23 и №38. Решай на бумаге и сверяй по одному заданию.</p>'+papers.map((_,i)=>B('<strong>'+examName(i)+'</strong> · '+summaryPaper(i)+' →','goPaper('+i+')','link')).join('')+'</section>'
+}
+function goPaper(i){location.hash='exam-'+(i+1);paper(i)}
+function clearRoute(){if(location.hash.startsWith('#exam-'))history.replaceState(null,'',location.pathname+location.search)}
+function mark(i,j,value){
+ s.papers??={};s.papers[i]??={}
+ let marks=s.papers[i]
+ if(marks[j]===value)delete marks[j];else marks[j]=value
+ save();paint(i)
+}
+function paint(i){
+ const marks=s.papers?.[i]||{}
+ document.querySelectorAll('[data-mark]').forEach(el=>el.setAttribute('aria-pressed',String(marks[el.dataset.num]===el.dataset.mark)))
+ document.getElementById('count').textContent=summaryPaper(i)+' · Самостоятельно '+Object.values(marks).filter(x=>x==='ok').length+' из 6'
+ document.getElementById('revisit').innerHTML=papers[i].map(([n],j)=>marks[j]==='retry'?'<p>№'+(j+1)+' · '+B('Урок '+n+' — '+levels[n-1].title,'openLesson('+(n-1)+')','minor')+'</p>':'').join('')
+}
+function paper(i){
+ const cards=papers[i].map(([n,task,math,...steps],j)=>'<article><small>Задание '+(j+1)+' / 6</small><p>'+task+'</p><div class="math">'+math+'</div><details><summary>Сверить решение</summary>'+steps.map((v,k)=>k===steps.length-1?'<div class="result">'+v+'</div>':'<p>'+(k+1)+'. '+v+'</p>').join('')+'<small>Равносильная запись тоже подходит. Отметь результат сам.</small><div class="marks">'+['Решил сам','Повторить'].map((t,v)=>'<button data-num="'+j+'" data-mark="'+(v?'retry':'ok')+'" onclick="mark('+i+','+j+',this.dataset.mark)">'+t+'</button>').join('')+'</div>'+B('Вспомнить урок '+n,'openLesson('+(n-1)+')','minor')+'</details></article>').join('')
+ show('<section class="exam"><small>Самопроверка · по мотивам №'+(i?'38':'23')+'</small><h1>'+examName(i)+'</h1><p>Запиши решение на бумаге. Когда закончишь, раскрой разбор под каждой задачей. Оценку ставишь себе сам.</p>'+(i?'':'<small>В исходной работе не видны №4 и №5. Здесь на их месте задачи на неявную функцию и второй дифференциал.</small>')+'<div>'+B('Печать без ответов','window.print()','minor')+'</div>'+cards+'<div class="report"><strong id="count" aria-live="polite"></strong><div id="revisit"></div><small>Чтобы снять отметку, нажми на неё ещё раз.</small>'+B('Открыть '+examName(1-i).toLowerCase()+' →','goPaper('+(1-i)+')')+B('Карта занятий','map()','link')+'</div></section>')
+ paint(i)
+}
+function route(){let m=location.hash.match(/^#exam-([12])$/);if(m)paper(+m[1]-1);else home()}
+window.addEventListener('hashchange',route)
+route()
+
 </script></html>
 
